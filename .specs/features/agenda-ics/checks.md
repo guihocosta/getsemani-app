@@ -10,7 +10,7 @@ Plan: `.specs/features/agenda-ics/plan.md`
 
 ### S1 - o link devolve as escalas da pessoa
 
-**C1** - `GET /api/agenda/<token>.ics` sem cookie, contra o banco local, responde 200, `Content-Type: text/calendar; charset=utf-8`, `Cache-Control: private, no-store`, `X-WR-CALNAME:Escalas Getsêmani` e, para Vera Voluntaria, 4 `VEVENT` "Recepção · Porta" (18/10, 25/10, 01/11 e 08/11) (AC 1, AC 2)
+**C1** - [x] `GET /api/agenda/<token>.ics` sem cookie, contra o banco local, responde 200, `Content-Type: text/calendar; charset=utf-8`, `Cache-Control: private, no-store`, `X-WR-CALNAME:Escalas Getsêmani` e, para Vera Voluntaria, 4 `VEVENT` "Recepção · Porta" (18/10, 25/10, 01/11 e 08/11) (AC 1, AC 2)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "feed sem cookie"`
 
 **C2** - [x] às 23:00 de 2026-10-15 em São Paulo, `getMySchedule(userId)` sem `from` consulta só alocações do `userId`, data `ACTIVE`, `published: true` e `date >= 2026-10-15T03:00:00Z` (00:00 local): culto de hoje às 09:00 entra, o de ontem às 23:59 fica fora (AC 2)
@@ -45,13 +45,13 @@ Proof: `npx vitest run tests/unit/calendarFeed.test.ts -t "atualizacao a cada ho
 
 ### S2 - mudanças acompanham o app
 
-**C12** - contra o banco local, uma alocação de 19:00 passada para 18:00 e confirmada mantém `UID:<allocationId>@getsemani-app`, aparece uma vez só, com o `DTSTART` novo e sem "(a confirmar)" (AC 9, door 2)
+**C12** - [x] contra o banco local, uma alocação de 19:00 passada para 18:00 e confirmada mantém `UID:<allocationId>@getsemani-app`, aparece uma vez só, com o `DTSTART` novo e sem "(a confirmar)" (AC 9, door 2)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "mesmo evento atualiza"`
 
-**C13** - contra o banco local, com a troca `OPEN` o evento segue no feed de quem pediu; reatribuída a alocação, some do feed de quem saiu e aparece no de quem assumiu (AC 10)
+**C13** - [x] contra o banco local, com a troca `OPEN` o evento segue no feed de quem pediu; reatribuída a alocação, some do feed de quem saiu e aparece no de quem assumiu (AC 10)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "troca muda de feed"`
 
-**C14** - contra o banco local, o evento some do feed em cada caso: data `CANCELLED`, data `published: false`, alocação apagada (recusa ou remoção) (AC 11)
+**C14** - [x] contra o banco local, o evento some do feed em cada caso: data `CANCELLED`, data `published: false`, alocação apagada (recusa ou remoção) (AC 11)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "evento some"`
 
 **C15** - [x] com o banco falhando na busca do token ou na busca das escalas, a rota responde 500, sem `VCALENDAR` no corpo, e o log não contém o token mesmo quando a mensagem do erro o traz (AC 12, AC 19)
@@ -62,16 +62,16 @@ Proof: `npx vitest run tests/unit/agendaRoute.test.ts -t "falha do banco"`
 **C16** - [x] `calendarLinks("https://app.exemplo", token)` devolve `https://app.exemplo/api/agenda/<token>.ics`, `webcal://app.exemplo/api/agenda/<token>.ics` e `https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fapp.exemplo%2Fapi%2Fagenda%2F<token>.ics` (AC 14, door 2)
 Proof: `npx vitest run tests/unit/calendarLinks.test.ts -t "tres links"`
 
-**C17** - no computador, a seção "Escalas na sua agenda" mostra o aviso "O Google pode levar até 24 h para mostrar mudanças. O aviso no app chega na hora."; "Adicionar ao Google Agenda" abre outra aba no link do Google da pessoa, e "Adicionar a outro app de agenda" aponta para o link webcal (AC 13, AC 14)
+**C17** - [x] no computador, a seção "Escalas na sua agenda" mostra o aviso "O Google pode levar até 24 h para mostrar mudanças. O aviso no app chega na hora."; "Adicionar ao Google Agenda" abre outra aba no link do Google da pessoa, e "Adicionar a outro app de agenda" aponta para o link webcal (AC 13, AC 14)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "perfil no computador"`
 
-**C18** - com user agent de iPhone, a seção mostra "Adicionar à agenda do iPhone" apontando para o link webcal e o texto "Usa Google Agenda? Abra o Perfil no computador e adicione por lá. Depois aparece no celular.", sem o botão do Google (AC 15)
+**C18** - [x] com user agent de iPhone, a seção mostra "Adicionar à agenda do iPhone" apontando para o link webcal e o texto "Usa Google Agenda? Abra o Perfil no computador e adicione por lá. Depois aparece no celular.", sem o botão do Google (AC 15)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "perfil no iPhone"`
 
-**C19** - com user agent de Android, a seção mostra "Abra o Perfil no computador e toque em Adicionar ao Google Agenda. Depois as escalas aparecem no celular." e "Copiar link", sem nenhum link de adicionar (AC 16)
+**C19** - [x] com user agent de Android, a seção mostra "Abra o Perfil no computador e toque em Adicionar ao Google Agenda. Depois as escalas aparecem no celular." e "Copiar link", sem nenhum link de adicionar (AC 16)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "perfil no Android"`
 
-**C20** - "Copiar link" põe o link https da pessoa na área de transferência e mostra "Link copiado"; com a cópia negada, mostra "Não deu para copiar. Selecione o link." e um campo com o link (AC 17)
+**C20** - [x] "Copiar link" põe o link https da pessoa na área de transferência e mostra "Link copiado"; com a cópia negada, mostra "Não deu para copiar. Selecione o link." e um campo com o link (AC 17)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "copiar link"`
 
 ### S4 - o link é secreto e pode ser trocado
@@ -79,20 +79,20 @@ Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "copiar link"`
 **C21** - [x] token malformado ("abc"), nome sem `.ics` e uuid desconhecido respondem 404 com o mesmo corpo; malformado não chega ao banco (AC 18)
 Proof: `npx vitest run tests/unit/agendaRoute.test.ts -t "token invalido"`
 
-**C22** - com as opções do client do app, `allocation.findFirst({ include: { user: true } })` e `user.findFirst()` no banco local devolvem a pessoa sem a chave `calendarToken`, e `src/lib/prisma.ts` cria o client com essas opções (AC 19, door 3)
+**C22** - [x] com as opções do client do app, `allocation.findFirst({ include: { user: true } })` e `user.findFirst()` no banco local devolvem a pessoa sem a chave `calendarToken`, e `src/lib/prisma.ts` cria o client com essas opções (AC 19, door 3)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "token omitido"`
 Proof: `npx vitest run tests/unit/prismaOmit.test.ts -t "client do app omite"`
 
-**C23** - "Gerar novo link" abre "Gerar novo link?" com "O link atual para de funcionar. Remova a agenda antiga e adicione de novo com o link novo."; "Cancelar" mantém o link em 200; "Gerar" faz o antigo responder 404 com o mesmo corpo de token desconhecido, o botão apontar para um link novo que responde 200, e a seção mostrar "Link novo gerado. Adicione de novo na sua agenda." (AC 18, AC 20, AC 21)
+**C23** - [x] "Gerar novo link" abre "Gerar novo link?" com "O link atual para de funcionar. Remova a agenda antiga e adicione de novo com o link novo."; "Cancelar" mantém o link em 200; "Gerar" faz o antigo responder 404 com o mesmo corpo de token desconhecido, o botão apontar para um link novo que responde 200, e a seção mostrar "Link novo gerado. Adicione de novo na sua agenda." (AC 18, AC 20, AC 21)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "gerar novo link"`
 
-**C24** - com o pedido da troca falhando na rede, a seção mostra "Não deu para completar agora. Tente de novo." e o link atual segue em 200 (AC 22)
+**C24** - [x] com o pedido da troca falhando na rede, a seção mostra "Não deu para completar agora. Tente de novo." e o link atual segue em 200 (AC 22)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "troca do link falha"`
 
 **C25** - [x] `regenerateCalendarLinkAction` não aceita parâmetro (`length` 0), atualiza só `where: { id: <usuário da sessão> }` com um uuid diferente do anterior, devolve `{ ok: true }` sem o token; erro do banco vira `{ ok: false, code: "UNKNOWN" }`; redirect de sessão ausente é relançado (AC 22, AC 23)
 Proof: `npx vitest run tests/unit/regenerateCalendarLink.test.ts -t "troca so o proprio link"`
 
-**C26** - a migração, aplicada no banco local, deixa cada pessoa com um `calendarToken` não nulo e distinto, e recusa um token repetido com `P2002` (door 1)
+**C26** - [x] a migração, aplicada no banco local, deixa cada pessoa com um `calendarToken` não nulo e distinto, e recusa um token repetido com `P2002` (door 1)
 Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "um token por pessoa"`
 
 **C27** - [x] o matcher do middleware não casa com `/api/agenda/x.ics` nem `/api/cron/reminders` e casa com `/perfil` e `/api/push/test` (AC 1)
@@ -132,5 +132,6 @@ Proof: `npx vitest run tests/unit/middlewareMatcher.test.ts -t "feed fora do mid
 
 - **Settled mid-build:** endereço da igreja, em 2026-12-21: "Rua Antônio Nobre Filho, 155 - Bairro Jabour, Vitória/ES"
 - **Dispatched:** none
-- **Boundary:** C2-C11, C15, C16, C21, C25 e C27 fechados por vitest no commit da feature. Abertos: C1, C12-C14, C17-C20, C22-C24 e C26, que dependem do stack local; `tests/e2e/agenda.spec.ts` está escrito e nunca rodou (Docker Desktop foi encerrado pela interface às 16:47 de 2026-12-21, antes da primeira execução)
+- **Boundary:** C1-C27 fechados: unidade em `e5e8025`, e2e no commit seguinte
+- **Walked:** Vera Voluntaria (voluntária), Perfil → "Escalas na sua agenda": computador 1280 px claro e escuro, iPhone 390 px escuro, Android 390 px claro e 320 px escuro; botões certos por aparelho, sem rolagem lateral; em 320 px, "Copiar link" negado mostra o campo, "Gerar novo link" abre a confirmação e termina em "Link novo gerado. Adicione de novo na sua agenda."
 - **Abandoned:** none
