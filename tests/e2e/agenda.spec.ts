@@ -165,6 +165,8 @@ test.describe("banco", () => {
 
 test.describe("perfil", () => {
   test.use({ storageState: "tests/e2e/.auth/voluntario.json" });
+  // A frio, o Next compila o Perfil, a action e o feed dentro do primeiro teste.
+  test.describe.configure({ timeout: 90_000 });
 
   const secao = (page: Page) =>
     page.getByRole("heading", { name: "Escalas na sua agenda" }).locator("xpath=following-sibling::div[1]");
