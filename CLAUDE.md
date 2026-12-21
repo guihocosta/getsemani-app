@@ -59,7 +59,7 @@ Aliases: `@/*` → `src/*`, `@app/*` → `app/*` (espelhados em `tsconfig.json` 
 
 ### Auth e autorização
 
-- Supabase Auth é a fonte de verdade da sessão; `middleware.ts` renova o cookie a cada request (matcher exclui `api/cron` e assets).
+- Supabase Auth é a fonte de verdade da sessão; `middleware.ts` renova o cookie a cada request (matcher exclui `api/cron`, `api/agenda` e assets).
 - `User.id === auth.users.id` (mesmo UUID). O perfil de domínio é criado no callback (`app/(auth)/callback/route.ts` → `ensureProfile`); `getSessionUser` (`authz.ts`) não chama `ensureProfile` no caminho normal — só como reparo, se a sessão do Supabase for válida mas a linha `User` estiver ausente (`resolveSessionState` → `"reparar"`), evitando o loop de redirect pro `/login`.
 - Identidade no servidor vem de `supabase.auth.getClaims()` (verifica a assinatura do JWT). **Nunca** usar `getSession().user` para decidir quem é o usuário: ele lê o cookie sem verificar e é forjável (ver `tests/unit/sessionForgery.test.ts`).
 - Prisma conecta como dono das tabelas e ignora RLS; a Data API do Supabase fica fechada por RLS sem policies. **Toda migration que cria tabela deve incluir `ALTER TABLE "X" ENABLE ROW LEVEL SECURITY;`** (ver `20261016220000_enable_rls`).

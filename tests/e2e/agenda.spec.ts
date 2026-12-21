@@ -172,6 +172,10 @@ test.describe("perfil", () => {
   async function abrir(page: Page) {
     await page.goto("/perfil");
     await expect(secao(page).getByRole("button", { name: "Copiar link" })).toBeVisible();
+    // vale para todo aparelho
+    await expect(
+      secao(page).getByText("O Google pode levar até 24 h para mostrar mudanças. O aviso no app chega na hora.", { exact: true }),
+    ).toBeVisible();
     const { calendarToken } = await pessoa("voluntario");
     return { s: secao(page), token: calendarToken };
   }
@@ -181,9 +185,6 @@ test.describe("perfil", () => {
   test("perfil no computador", async ({ page, context }) => {
     await context.route("https://calendar.google.com/**", (r) => r.fulfill({ body: "ok" }));
     const { s, token } = await abrir(page);
-    await expect(
-      s.getByText("O Google pode levar até 24 h para mostrar mudanças. O aviso no app chega na hora.", { exact: true }),
-    ).toBeVisible();
     await expect(s.getByRole("link", { name: "Adicionar a outro app de agenda" })).toHaveAttribute("href", webcal(token));
 
     const [aba] = await Promise.all([
@@ -250,6 +251,10 @@ test.describe("perfil", () => {
     const { s, token: antigo } = await abrir(page);
     const status = async (token: string) => (await request.get(`/api/agenda/${token}.ics`)).status();
     const dialogo = page.getByRole("dialog", { name: "Gerar novo link?" });
+    let posts = 0;
+    page.on("request", (r) => {
+      if (r.method() === "POST" && r.url().endsWith("/perfil")) posts++;
+    });
 
     await s.getByRole("button", { name: "Gerar novo link" }).click();
     await expect(
@@ -259,6 +264,8 @@ test.describe("perfil", () => {
       ),
     ).toBeVisible();
     await dialogo.getByRole("button", { name: "Cancelar" }).click();
+    await page.waitForTimeout(1000); // tempo de um pedido indevido sair
+    expect(posts).toBe(0);
     expect(await status(antigo)).toBe(200);
     expect((await pessoa("voluntario")).calendarToken).toBe(antigo);
 
@@ -285,6 +292,26 @@ test.describe("perfil", () => {
     await s.getByRole("button", { name: "Gerar novo link" }).click();
     await page.getByRole("dialog", { name: "Gerar novo link?" }).getByRole("button", { name: "Gerar", exact: true }).click();
     await expect(s.getByRole("status")).toHaveText("Não deu para completar agora. Tente de novo.");
+    expect((await request.get(`/api/agenda/${token}.ics`)).status()).toBe(200);
+  });
+
+  test("troca do link falha no banco", async ({ page, request }) => {
+    const { s, token } = await abrir(page);
+    // O banco recusa a escrita: a action responde { ok: false } em vez de cair na rede.
+    await db.$executeRawUnsafe(
+      `CREATE FUNCTION e2e_recusa() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'e2e'; END $$`,
+    );
+    try {
+      await db.$executeRawUnsafe(
+        `CREATE TRIGGER e2e_recusa BEFORE UPDATE ON "User" FOR EACH ROW EXECUTE FUNCTION e2e_recusa()`,
+      );
+      await s.getByRole("button", { name: "Gerar novo link" }).click();
+      await page.getByRole("dialog", { name: "Gerar novo link?" }).getByRole("button", { name: "Gerar", exact: true }).click();
+      await expect(s.getByRole("status")).toHaveText("Não deu para completar agora. Tente de novo.");
+    } finally {
+      await db.$executeRawUnsafe(`DROP FUNCTION e2e_recusa() CASCADE`);
+    }
+    expect((await pessoa("voluntario")).calendarToken).toBe(token);
     expect((await request.get(`/api/agenda/${token}.ics`)).status()).toBe(200);
   });
 });

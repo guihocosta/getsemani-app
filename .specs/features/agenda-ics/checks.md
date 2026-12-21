@@ -4,7 +4,7 @@ Mutations: 3
 Build: `npm run typecheck`; `npm run lint`
 Plan: `.specs/features/agenda-ics/plan.md`
 
-27 checks in 4 slices · 3 one-way doors · 3 open, of which 0 block the build (blocks go-live)
+28 checks in 4 slices · 3 one-way doors · 3 open, of which 0 block the build (blocks go-live)
 
 ## Checks
 
@@ -98,6 +98,9 @@ Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "um token por pessoa"`
 **C27** - [x] o matcher do middleware não casa com `/api/agenda/x.ics` nem `/api/cron/reminders` e casa com `/perfil` e `/api/push/test` (AC 1)
 Proof: `npx vitest run tests/unit/middlewareMatcher.test.ts -t "feed fora do middleware"`
 
+**C28** - [x] com o banco recusando a escrita, a action responde `{ ok: false }` e a seção mostra "Não deu para completar agora. Tente de novo."; o token e o link atual (200) continuam (AC 22)
+Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "troca do link falha no banco"`
+
 ## Coverage
 
 | Set (size) | Member -> proof | Unproven |
@@ -113,13 +116,14 @@ Proof: `npx vitest run tests/unit/middlewareMatcher.test.ts -t "feed fora do mid
 | saída do evento (4) | cancelada C14 · rascunho C14 · recusa ou remoção C14 · troca assumida C13 | - |
 | aparelhos (3) | computador C17 · iPhone C18 · Android C19 | - |
 | controles (5) | "Adicionar ao Google Agenda" C17 · "Adicionar a outro app de agenda" C17 · "Adicionar à agenda do iPhone" C18 · "Copiar link" C20 · "Gerar novo link" C23 | - |
+| falha da troca (2) | rede C24 · banco C28 | - |
 | token sem dono (3) | malformado C21 · desconhecido C21 · trocado C23 | - |
 | entidade `User` (1) | `calendarToken` C26 | - |
 
 ## Swept
 
 - validation: C21, C9
-- failure modes: C15, C24
+- failure modes: C15, C24, C28
 - idempotency: C12 - ler o feed duas vezes dá os mesmos UIDs
 - authorization: C21, C22, C25
 - concurrency: C26 - o unique do banco segura token repetido; duas trocas simultâneas: vale a última, e as duas são da mesma pessoa
@@ -130,8 +134,8 @@ Proof: `npx vitest run tests/unit/middlewareMatcher.test.ts -t "feed fora do mid
 
 ## Handoff
 
-- **Settled mid-build:** endereço da igreja, em 2026-12-21: "Rua Antônio Nobre Filho, 155 - Bairro Jabour, Vitória/ES"
-- **Dispatched:** none
-- **Boundary:** C1-C27 fechados: unidade em `e5e8025`, e2e no commit seguinte
+- **Settled mid-build:** endereço da igreja, em 2026-12-21: "Rua Antônio Nobre Filho, 155 - Bairro Jabour, Vitória/ES"; AC 19: "Limitar ao log do app (Recomendado)"; `CLAUDE.md`: "Corrigir a linha (Recomendado)"
+- **Dispatched:** Verifier em `b1e4875`, returned: FAIL, 6 achados de prova e texto, nenhum de comportamento (sem screens: nenhum critério cita captura)
+- **Boundary:** C1-C27 fechados: unidade em `e5e8025`, e2e em `b1e4875`; C28 nas correções do Verifier
 - **Walked:** Vera Voluntaria (voluntária), Perfil → "Escalas na sua agenda": computador 1280 px claro e escuro, iPhone 390 px escuro, Android 390 px claro e 320 px escuro; botões certos por aparelho, sem rolagem lateral; em 320 px, "Copiar link" negado mostra o campo, "Gerar novo link" abre a confirmação e termina em "Link novo gerado. Adicione de novo na sua agenda."
 - **Abandoned:** none

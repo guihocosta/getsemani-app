@@ -46,8 +46,8 @@ describe("buildCalendarFeed", () => {
   });
 
   it("escapa texto", () => {
-    const out = lines(feed(item({ ministry: "Som; Luz, Vídeo", role: "A\\B\r\nC\nD" })));
-    expect(out).toContain("SUMMARY:Som\\; Luz\\, Vídeo · A\\\\B\\nC\\nD");
+    const out = lines(feed(item({ ministry: "Som; Luz, Vídeo", role: "A\\B\r\nC\nD\rE" })));
+    expect(out).toContain("SUMMARY:Som\\; Luz\\, Vídeo · A\\\\B\\nC\\nD\\nE");
   });
 
   it("dobra linhas", () => {

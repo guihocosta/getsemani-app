@@ -129,7 +129,7 @@ Quem recebeu o link por engano perde o acesso quando a pessoa quiser.
 **Acceptance Criteria**
 
 18. IF o token é malformado, desconhecido ou foi trocado THEN o sistema SHALL responder 404, com o mesmo corpo nos três casos e sem nome de ninguém
-19. THE `calendarToken` SHALL sair só para a própria pessoa, no Perfil: nenhuma outra consulta de `User` o devolve e nenhum log o registra
+19. THE `calendarToken` SHALL sair só para a própria pessoa, no Perfil: nenhuma outra consulta de `User` o devolve e nenhum log escrito pelo app o registra
     - consulta com `include: { user: true }` → objeto sem `calendarToken`; falha do critério 12 → o log não contém o token
 20. WHEN a pessoa usa "Gerar novo link" THEN o sistema SHALL pedir confirmação com o título "Gerar novo link?" e o texto "O link atual para de funcionar. Remova a agenda antiga e adicione de novo com o link novo."; só depois de "Gerar" o token muda
 21. WHEN a troca termina THEN o link antigo SHALL responder 404 no pedido seguinte, os botões do Perfil SHALL usar o link novo e a seção SHALL mostrar "Link novo gerado. Adicione de novo na sua agenda."
@@ -161,6 +161,7 @@ Quem recebeu o link por engano perde o acesso quando a pessoa quiser.
 | fim do evento | `durationMin`, hoje sempre 120 min | o formulário não deixa mudar a duração; todo evento sai com 2 h | n |
 | nome da seção | "Escalas na sua agenda" | o Perfil já tem "Agenda", que leva às indisponibilidades | n |
 | todo mundo ganha token na migração | sim, mesmo quem nunca usar | "Cada usuário ganha uma URL secreta" no pedido | n |
+| token no log da hospedagem | aceito: o endereço de cada pedido, com o token, fica no log da Vercel, visível a quem tem acesso ao painel | usuário escolheu "Limitar ao log do app (Recomendado)" após o Verifier | y |
 | feed vazio no Google | 200 sem evento é aceito | não testado com o Google; entra no teste manual antes do go-live | n |
 
 **Open questions:**

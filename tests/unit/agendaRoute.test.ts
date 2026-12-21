@@ -64,17 +64,18 @@ describe("GET /api/agenda/[file]", () => {
   });
 
   it("token invalido", async () => {
-    const malformado = await get("abc.ics");
-    const semExtensao = await get(TOKEN);
+    const malformados = [];
+    // uuid com sobra chegaria a coluna uuid e viraria 500
+    for (const file of ["abc.ics", TOKEN, `${TOKEN}0.ics`, `0${TOKEN}.ics`, ".ics"]) malformados.push(await get(file));
     expect(prisma.user.findUnique).not.toHaveBeenCalled();
 
     vi.mocked(prisma.user.findUnique).mockResolvedValue(null);
     const desconhecido = await get(`${TOKEN}.ics`);
     expect(prisma.user.findUnique).toHaveBeenCalledTimes(1);
 
-    const respostas = [malformado, semExtensao, desconhecido];
-    expect(respostas.map((r) => r.status)).toEqual([404, 404, 404]);
-    expect(await Promise.all(respostas.map((r) => r.text()))).toEqual(Array(3).fill("Agenda não encontrada."));
+    const respostas = [...malformados, desconhecido];
+    expect(respostas.map((r) => r.status)).toEqual(Array(6).fill(404));
+    expect(await Promise.all(respostas.map((r) => r.text()))).toEqual(Array(6).fill("Agenda não encontrada."));
     expect(prisma.allocation.findMany).not.toHaveBeenCalled();
   });
 
