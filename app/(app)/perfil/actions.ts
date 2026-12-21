@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { updateProfile } from "@/modules/identity/services/updateProfile";
+import { regenerateOwnCalendarToken } from "@/modules/identity/services/calendarLink";
 import { setOwnSkill } from "@/modules/ministries/services/userSkills";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { handleActionError, type ActionCode } from "@/lib/actionError";
@@ -35,6 +36,19 @@ export async function setOwnSkillAction(
     return { ok: true };
   } catch (e) {
     return handleActionError("perfil.setOwnSkill", e, { roleId, enabled });
+  }
+}
+
+// Sem parametro de proposito: so troca o link de quem esta logado.
+export async function regenerateCalendarLinkAction(): Promise<
+  { ok: true } | { ok: false; code: ActionCode; ref: string }
+> {
+  try {
+    await regenerateOwnCalendarToken();
+    revalidatePath("/perfil");
+    return { ok: true };
+  } catch (e) {
+    return handleActionError("perfil.regenerateCalendarLink", e);
   }
 }
 

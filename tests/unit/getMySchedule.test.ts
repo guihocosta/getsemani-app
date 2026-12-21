@@ -70,3 +70,43 @@ describe("getMySchedule: cor", () => {
     expect(items.map((i) => i.ministryColor)).toEqual(["#e0605a", "#2a78cd"]);
   });
 });
+
+describe("getMySchedule: feed da agenda", () => {
+  it("corte em 00:00 de hoje", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date("2026-10-16T02:00:00Z")); // 23:00 de 15/10 em Sao Paulo
+      await getMySchedule("u1");
+    } finally {
+      vi.useRealTimers();
+    }
+    const where = vi.mocked(prisma.allocation.findMany).mock.lastCall![0]!.where!;
+    expect(where).toEqual({
+      userId: "u1",
+      slot: {
+        occurrence: { status: "ACTIVE", published: true, date: { gte: new Date("2026-10-15T03:00:00Z") } },
+      },
+    });
+  });
+
+  it("duracao da escala", async () => {
+    vi.mocked(prisma.allocation.findMany).mockResolvedValue([
+      {
+        id: "al1",
+        status: "CONFIRMED",
+        checkedInAt: null,
+        swapRequest: null,
+        slot: {
+          occurrenceId: "o1",
+          role: { name: "Som" },
+          occurrence: {
+            date: new Date("2026-10-11T22:00:00Z"),
+            schedule: { durationMin: 90, ministry: { name: "Louvor", repertoireEnabled: true } },
+          },
+        },
+      },
+    ] as never);
+    const [item] = await getMySchedule("u1");
+    expect(item.durationMin).toBe(90);
+  });
+});

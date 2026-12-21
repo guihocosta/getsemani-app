@@ -8,6 +8,7 @@ export type UpcomingItem = {
   occurrenceId: string;
   repertoireEnabled: boolean;
   date: Date;
+  durationMin: number;
   ministry: string;
   ministryColor: string;
   role: string;
@@ -41,6 +42,7 @@ export async function getMySchedule(userId: string, from = startOfDay(new Date()
       occurrenceId: a.slot.occurrenceId,
       repertoireEnabled: a.slot.occurrence.schedule.ministry.repertoireEnabled,
       date: a.slot.occurrence.date,
+      durationMin: a.slot.occurrence.schedule.durationMin,
       ministry: a.slot.occurrence.schedule.ministry.name,
       ministryColor: ministryColor(a.slot.occurrence.schedule.ministry.color),
       role: a.slot.role.name,

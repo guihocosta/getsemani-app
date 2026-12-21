@@ -7,6 +7,9 @@ import { logError } from "@/lib/logError";
 import { ACTIVE_LEADER } from "@/modules/identity/services/memberships";
 import type { User } from "@prisma/client";
 
+// Linha User sem o segredo do link da agenda, que o client Prisma omite (AD-015).
+export type SessionUser = Omit<User, "calendarToken">;
+
 // "anonimo": sem sessao (usuario deslogado). "ok": sessao com perfil, caminho normal.
 // "reparar": sessao Supabase valida mas falta a linha User no Prisma — estado raro
 // (callback falhou antes do ensureProfile, ou P2002 de email nao tratado antigamente).
@@ -24,7 +27,7 @@ export function resolveSessionState(params: { hasSession: boolean; hasProfile: b
 // com o UUID de outra pessoa viraria aquela pessoa (inclusive admin).
 // O perfil normalmente e criado no callback de auth, nao no caminho quente —
 // mas se a sessao existe e o perfil nao, reparamos aqui em vez de entrar em loop.
-export const getSessionUser = cache(async (): Promise<User | null> => {
+export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const supabase = await createSupabaseServer();
   // getClaims lanca (em vez de devolver error) quando o JWT nem decodifica —
   // cookie corrompido/forjado e "sem sessao", nao erro 500.
@@ -53,13 +56,13 @@ export const getSessionUser = cache(async (): Promise<User | null> => {
 // Sessao ausente/expirada aqui e sempre inesperada (o layout ja redireciona antes de
 // renderizar a pagina) — mas se acontecer (race de cookie, cold start), redireciona
 // pro login em vez de estourar um erro 500 sem tratamento.
-export async function requireUser(): Promise<User> {
+export async function requireUser(): Promise<SessionUser> {
   const user = await getSessionUser();
   if (!user) redirect("/login");
   return user;
 }
 
-export async function requireAdmin(): Promise<User> {
+export async function requireAdmin(): Promise<SessionUser> {
   const user = await requireUser();
   if (!user.isAdmin) throw new Error("FORBIDDEN");
   return user;
@@ -78,7 +81,7 @@ export async function isLeaderOf(userId: string, ministryId: string): Promise<bo
   return !!m;
 }
 
-export async function requireLeaderOf(ministryId: string): Promise<User> {
+export async function requireLeaderOf(ministryId: string): Promise<SessionUser> {
   const user = await requireUser();
   if (!(await isLeaderOf(user.id, ministryId))) throw new Error("FORBIDDEN");
   return user;
