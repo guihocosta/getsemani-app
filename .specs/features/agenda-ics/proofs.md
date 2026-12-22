@@ -1,8 +1,8 @@
 # agenda-ics proofs
 
-**HEAD**: dd95044
-**Tree**: dirty - .claude/settings.local.json
-**Result**: 29 pass, 2 fail; mutations 3 killed, 0 not
+**HEAD**: 790c365
+**Tree**: clean
+**Result**: 31 pass, 0 fail; mutations 3 killed, 0 not
 
 | Check | Proof | Ran | Passed | Result |
 | --- | --- | --- | --- | --- |
@@ -24,8 +24,8 @@
 | C16 | `npx vitest run tests/unit/calendarLinks.test.ts -t "tres links"` | 1 | 1 | pass |
 | C17 | `npx playwright test tests/e2e/agenda.spec.ts -g "perfil no computador"` | 1 | - | pass |
 | C18 | `npx playwright test tests/e2e/agenda.spec.ts -g "perfil no iPhone"` | 1 | - | pass |
-| C19 | `npx playwright test tests/e2e/agenda.spec.ts -g "perfil no Android"` | count unknown | - | **fail** |
-| C20 | `npx playwright test tests/e2e/agenda.spec.ts -g "copiar link"` | 1 | - | **fail** |
+| C19 | `npx playwright test tests/e2e/agenda.spec.ts -g "perfil no Android"` | 1 | - | pass |
+| C20 | `npx playwright test tests/e2e/agenda.spec.ts -g "copiar link"` | 1 | - | pass |
 | C21 | `npx vitest run tests/unit/agendaRoute.test.ts -t "token invalido"` | 1 | 1 | pass |
 | C22 | `npx playwright test tests/e2e/agenda.spec.ts -g "token omitido"` | 1 | - | pass |
 | C22 | `npx vitest run tests/unit/prismaOmit.test.ts -t "client do app omite"` | 1 | 1 | pass |
