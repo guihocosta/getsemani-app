@@ -1,5 +1,6 @@
 import { CalendarOff, Moon } from "lucide-react";
 import { requireUser } from "@/modules/identity/services/authz";
+import { getOwnCalendarToken } from "@/modules/identity/services/calendarLink";
 import { listOwnSkillOptions } from "@/modules/ministries/services/userSkills";
 import { prisma } from "@/lib/prisma";
 import { Card } from "@/ui/Card";
@@ -7,6 +8,7 @@ import { Badge } from "@/ui/Badge";
 import { ThemeToggle } from "@/ui/ThemeToggle";
 import { ProfileForm } from "./ProfileForm";
 import { SkillsSection } from "./SkillsSection";
+import { CalendarSection } from "./CalendarSection";
 import { InstallSection } from "./InstallSection";
 import { SignOutButton } from "./SignOutButton";
 import { NavRow } from "@/ui/NavRow";
@@ -20,7 +22,7 @@ const STATUS_LABEL = { ACTIVE: "Ativo", PENDING: "Aguardando aprovação" } as c
 export default async function PerfilPage() {
   const user = await requireUser();
 
-  const skillOptions = await listOwnSkillOptions(user.id);
+  const [skillOptions, calendarToken] = await Promise.all([listOwnSkillOptions(user.id), getOwnCalendarToken()]);
 
   const memberships = await prisma.membership.findMany({
     where: { userId: user.id },
@@ -100,6 +102,11 @@ export default async function PerfilPage() {
           </ul>
         </>
       )}
+
+      <h2 className="eyebrow mb-3">Escalas na sua agenda</h2>
+      <div className="mb-6">
+        <CalendarSection token={calendarToken} />
+      </div>
 
       <h2 className="eyebrow mb-3">Notificações</h2>
       <div className="mb-6">

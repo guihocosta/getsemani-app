@@ -94,6 +94,13 @@
 **Decisão**: `materializeOccurrences` cria só a data cujo dia local (`APP_TZ`) não tem ocorrência da escala, em qualquer horário (`missingDays`). Vale porque `buildRRule` só gera `WEEKLY` e `MONTHLY`: no máximo uma data por dia por escala.
 **Consequência**: uma recorrência com mais de uma data no mesmo dia (ex.: `HOURLY`, ou dois horários por dia) exige outra chave antes de existir. Duplicatas antigas do bug deixam de crescer.
 
+### AD-015 — Campo secreto de `User` é omitido por padrão no Prisma
+
+**Data**: 2026-12-21
+**Contexto**: `User.calendarToken` dá acesso às escalas da pessoa sem login, e várias consultas trazem a linha `User` inteira (`include: { user: true }`). A matriz de capacitação já mandou essa linha ao navegador uma vez.
+**Decisão**: `src/lib/prismaOmit.ts` lista os campos secretos e `src/lib/prisma.ts` os passa em `omit`. Só o serviço dono do segredo lê o campo, com `select` explícito (`identity/services/calendarLink.ts`). Segredo novo entra na mesma lista.
+**Consequência**: usuário da sessão é `SessionUser`, sem o segredo; `new PrismaClient()` fora de `src/lib/prisma.ts` não herda a omissão.
+
 ---
 
 ## Handoff
