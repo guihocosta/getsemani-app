@@ -90,10 +90,12 @@ test.describe("titulos", () => {
   });
 
   test("titulo digitado", async ({ page }) => {
+    // Passa por tres rotas, e cada uma compila na primeira visita.
+    test.setTimeout(120_000);
     await abrir(page, "/");
     await cards(page).first().getByRole("link", { name: "Ver escala" }).click();
     const escala = page.getByRole("heading", { name: "Culto Louvor" });
-    await expect(escala).toBeVisible();
+    await expect(escala).toBeVisible({ timeout: 30_000 });
     expect(await estiloDoTitulo(escala)).toMatchObject({ fonte: "Gotham", caixa: "none" });
 
     await abrir(page, "/repertorio");
