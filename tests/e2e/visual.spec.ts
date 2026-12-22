@@ -26,6 +26,22 @@ async function abrir(page: Page, rota: string) {
   await page.evaluate(() => document.fonts.ready);
 }
 
+// O repertorio do seed e vazio: quem cria uma musica apaga no fim.
+async function criarMusica(page: Page, titulo: string) {
+  await abrir(page, "/repertorio");
+  await page.getByRole("button", { name: "Nova música" }).click();
+  await page.getByLabel("Título").fill(titulo);
+  await page.getByLabel("Classificação").fill("Adoração");
+  await page.getByRole("button", { name: "Salvar" }).click();
+  await expect(page.getByRole("heading", { name: titulo })).toBeVisible({ timeout: 30_000 });
+}
+
+async function excluirMusica(page: Page) {
+  await page.getByRole("button", { name: "Excluir música" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Excluir" }).click();
+  await expect(page).toHaveURL(/\/repertorio$/, { timeout: 30_000 });
+}
+
 const estiloDoTitulo = (h1: Locator) =>
   h1.evaluate((el) => {
     const e = getComputedStyle(el);
@@ -98,17 +114,10 @@ test.describe("titulos", () => {
     await expect(escala).toBeVisible({ timeout: 30_000 });
     expect(await estiloDoTitulo(escala)).toMatchObject({ fonte: "Gotham", caixa: "none" });
 
-    await abrir(page, "/repertorio");
-    await page.getByRole("button", { name: "Nova música" }).click();
-    await page.getByLabel("Título").fill("Grande é o Senhor");
-    await page.getByRole("button", { name: "Salvar" }).click();
+    await criarMusica(page, "Grande é o Senhor");
     const musica = page.getByRole("heading", { name: "Grande é o Senhor" });
-    await expect(musica).toBeVisible({ timeout: 30_000 });
     expect(await estiloDoTitulo(musica)).toMatchObject({ fonte: "Gotham", caixa: "none" });
-    // Deixa o banco como o seed: outros testes esperam o repertorio vazio.
-    await page.getByRole("button", { name: "Excluir música" }).click();
-    await page.getByRole("dialog").getByRole("button", { name: "Excluir" }).click();
-    await expect(page).toHaveURL(/\/repertorio$/, { timeout: 30_000 });
+    await excluirMusica(page);
   });
 });
 
@@ -166,6 +175,40 @@ test.describe("toque", () => {
     });
   });
 
+  test.describe("musica", () => {
+    test.use({ storageState: "tests/e2e/.auth/lider.json" });
+
+    test("toque de 44: musica e musicas da escala", async ({ page }) => {
+      test.setTimeout(240_000);
+      await criarMusica(page, "Santo Pra Sempre");
+      await page.getByRole("button", { name: "Nova versão" }).click();
+      await page.getByLabel("Nome da versão").fill("Original");
+      for (const link of ["letra", "cifra", "áudio", "vídeo"]) {
+        await page.getByLabel(`Link d${link === "letra" || link === "cifra" ? "a" : "o"} ${link}`).fill("https://exemplo.test/a");
+      }
+      await page.getByRole("button", { name: "Salvar" }).click();
+      await expect(page.getByRole("button", { name: "Editar versão" })).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator('main a[href="https://exemplo.test/a"]')).toHaveCount(4);
+      const musica = page.url();
+      expect(await baixos(page.locator("main")), "musica").toEqual([]);
+
+      await abrir(page, "/repertorio");
+      await expect(page.getByRole("button", { name: "Todas" })).toBeVisible();
+      expect(await baixos(page.locator("main")), "repertorio com musica").toEqual([]);
+
+      await abrir(page, "/");
+      const escala = await cards(page).first().getByRole("link", { name: "Músicas" }).getAttribute("href");
+      await abrir(page, escala!);
+      await page.getByLabel("Música para adicionar").selectOption({ index: 1 });
+      await page.getByRole("button", { name: "Adicionar" }).click();
+      await expect(page.getByRole("button", { name: "Remover da escala" })).toBeVisible({ timeout: 30_000 });
+      expect(await baixos(page.locator("main")), "musicas da escala").toEqual([]);
+
+      await abrir(page, musica);
+      await excluirMusica(page);
+    });
+  });
+
   test.describe("admin", () => {
     test.use({ storageState: "tests/e2e/.auth/admin.json" });
 
@@ -195,6 +238,22 @@ test.describe("largura", () => {
     });
   }
 });
+
+// Pais com overflow que cortam o anel do elemento em foco.
+const cortes = (el: Element) => {
+  const e = getComputedStyle(el);
+  const folga = parseFloat(e.outlineWidth) + parseFloat(e.outlineOffset) - 0.5;
+  const c = el.getBoundingClientRect();
+  const achados: string[] = [];
+  for (let pai = el.parentElement; pai && pai !== document.body; pai = pai.parentElement) {
+    const p = getComputedStyle(pai);
+    const b = pai.getBoundingClientRect();
+    const x = p.overflowX !== "visible" && (c.left - folga < b.left || c.right + folga > b.right);
+    const y = p.overflowY !== "visible" && (c.top - folga < b.top || c.bottom + folga > b.bottom);
+    if (x || y) achados.push(`${el.textContent} em ${pai.className}`);
+  }
+  return achados;
+};
 
 for (const theme of ["dark", "light"] as const) {
   test.describe(`foco ${theme}`, () => {
@@ -228,6 +287,37 @@ for (const theme of ["dark", "light"] as const) {
         }
       }
       expect([...vistos].sort()).toEqual(["A", "BUTTON", "INPUT"]);
+    });
+
+    test(`anel de foco inteiro: ${theme}`, async ({ page }) => {
+      test.setTimeout(240_000);
+      const conferir = async (alvo: Locator, qtd: number) => {
+        await expect(alvo).toHaveCount(qtd);
+        for (const el of await alvo.all()) {
+          // Tecla antes do foco: :focus-visible so vale para quem navega por teclado.
+          await page.keyboard.press("Shift");
+          await el.focus();
+          await expect(el).toHaveCSS("outline-style", "solid");
+          expect(await el.evaluate(cortes)).toEqual([]);
+        }
+      };
+      await abrir(page, "/admin/visao-geral");
+      await conferir(page.getByRole("link", { name: /^(7 dias|30 dias|Mês atual|90 dias)$/ }), 4);
+      await abrir(page, "/escalas/panorama?mes=2026-10");
+      await conferir(page.locator("main").getByRole("link", { name: /^(Louvor|Mídia)$/ }), 2);
+
+      await criarMusica(page, "Santo Pra Sempre");
+      const musica = page.url();
+      await abrir(page, "/repertorio");
+      await conferir(page.getByRole("button", { name: /^(Todas|Adoração)$/ }), 2);
+      await abrir(page, musica);
+      await excluirMusica(page);
+
+      await abrir(page, "/escalas?mes=2026-10");
+      await page.getByRole("button", { name: "Mais ações" }).first().click();
+      const menu = page.getByRole("button", { name: "Mais ações" }).first().locator("xpath=following-sibling::div");
+      await conferir(menu.locator("button:enabled, a"), await menu.locator("button:enabled, a").count());
+      expect(await menu.locator("button:enabled, a").count()).toBeGreaterThanOrEqual(4);
     });
   });
 }
@@ -304,7 +394,8 @@ test.describe("card", () => {
 
     test("nome longo no card", async ({ page }) => {
       await abrir(page, "/");
-      const longo = "Coordenação de projeção e som do templo!";
+      // Sem espaco: com espacos o texto quebraria sozinho, e a regra do card nao seria testada.
+      const longo = "Intercessãocoordenaçãodeprojeçãonotemplo";
       expect(longo).toHaveLength(40);
       const card = cards(page).last();
       await card.getByText("Oração", { exact: true }).evaluate((el, t) => (el.textContent = t), longo);

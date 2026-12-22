@@ -70,7 +70,7 @@ export default async function PanoramaPage({
       <h1 className="text-text mb-4">Panorama</h1>
 
       {visible.length > 1 && (
-        <div data-no-swipe className="flex gap-2 overflow-x-auto pb-1 mb-4">
+        <div data-no-swipe className="-mx-1 -mt-1 flex gap-2 overflow-x-auto p-1 mb-4">
           {visible.map((m) => (
             <Link
               key={m.id}

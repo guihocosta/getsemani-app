@@ -35,7 +35,7 @@ export function OccurrenceMenu(props: {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-30 mt-1 w-56 rounded-xl bg-surface ring-1 ring-border shadow-lg overflow-hidden">
+        <div className="absolute right-0 z-30 mt-1 w-56 rounded-xl bg-surface ring-1 ring-border shadow-lg overflow-hidden [&_:focus-visible]:-outline-offset-2 [&_:focus-visible]:rounded-xl">
           <button
             type="button"
             onClick={props.onCopy}

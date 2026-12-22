@@ -56,7 +56,7 @@ export default async function VisaoGeralPage({
       </Link>
       <h1 className="text-text mb-4">Visão geral</h1>
 
-      <div data-no-swipe className="flex gap-2 overflow-x-auto pb-1 mb-3.5">
+      <div data-no-swipe className="-mx-1 -mt-1 flex gap-2 overflow-x-auto p-1 mb-3.5">
         {OVERVIEW_PERIODS.map((p) => (
           <Link
             key={p.key}

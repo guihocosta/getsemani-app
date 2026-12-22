@@ -132,7 +132,7 @@ export function SongList({
             className="field w-full mb-3"
           />
           {categories.length > 0 && (
-            <div data-no-swipe className="flex gap-2 overflow-x-auto pb-1 mb-4">
+            <div data-no-swipe className="-mx-1 -mt-1 flex gap-2 overflow-x-auto p-1 mb-4">
               {[null, ...categories].map((c) => (
                 <button
                   key={c ?? "todas"}
