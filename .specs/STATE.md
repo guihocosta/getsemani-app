@@ -108,6 +108,7 @@
 | AD-016 | No app, o uso vem antes do design system | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
 | AD-017 | Títulos e números em Archivo larga | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
 | AD-018 | Luz e padrão do g no login e no topo do Início | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
+| AD-019 | O que o app já mostrava fica, mesmo fora do desenho | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
 
 ### AD-016 — No app, o uso vem antes do design system
 
@@ -131,7 +132,16 @@
 
 ---
 
+### AD-019 — O que o app já mostrava fica, mesmo fora do desenho
+
+**Decisão**: as capturas de `visual-ds` deixaram de fora o grupo "Depois", a vaga de Vocal (dado de teste), o rodapé "Músicas" do card em Escalas, a frase no fim da Visão geral e o ponto de pendência em Gestão. Todos continuam no app.
+**Pergunta**: manter esses cinco itens?
+**Resposta do usuário**: "Manter tudo (Recomendado)"
+**Data**: 2026-12-22
+
 ## Handoff
+
+**Visual do app a partir do Design System (2026-12-22)**: branch `feat/visual-ds`, nada pushado, sem migração. Ver `.specs/features/visual-ds/`.
 
 **Horário em lote (2026-11-03)**: branch `feat/horario-em-lote`, gate verde em `62fc631` (31 provas, 3 mutações mortas), sem migração. Lições renumeradas para L-029, L-030, L-031, L-032, L-033, L-034 no merge com master. Ver `.specs/features/horario-em-lote/`.
 

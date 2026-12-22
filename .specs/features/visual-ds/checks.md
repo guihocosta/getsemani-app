@@ -169,8 +169,8 @@ Proof: `npx playwright test tests/e2e/marca.spec.ts -g "botao de tema|padrao esc
 
 ## Handoff
 
-- **Settled mid-build:** none
-- **Dispatched:** Verifier e juiz das telas (rodada 1), em paralelo, no HEAD 4318823 - returned
+- **Settled mid-build:** 2026-12-22, itens que o app já mostrava e as capturas não: "Manter tudo (Recomendado)" (AD-019)
+- **Dispatched:** Verifier e juiz das telas (rodada 1), em paralelo, no HEAD 4318823 - returned; juiz das telas (rodada 2), no HEAD 0d430d0 - returned
 - **Boundary:** S1 a S4 inteiros, em `1484a0b`. Fora do plano: `4354869` desempata cards da mesma data por função, porque a ordem vinha do banco e mudava a cada visita (também deixava as imagens do Início instáveis); `8614c90` atualiza o teste de rotas do menu, que já falhava antes
 - **Abandoned:** none
 - **Walked:** app local com os dados do e2e, tema escuro e claro, 390 × 844. Pela barra e pelo menu: Vagas, Escalas > Panorama, Perfil > Agenda, Avisos, Repertório, Aniversariantes, Gestão > Solicitações, Pessoas sem conta e Visão geral, Perfil; como admin: Ministérios, Pessoas e boas-vindas. Também Nova escala, a folha da vaga (Escalas, dia 18, "Ana Beatriz Moreira"), o diálogo de "Não posso", a página da data, a tela de erro e de não encontrado, e o carregando de Escalas. A 1280 × 800: Início e Escalas. Corrigido no caminho: "Aniversariantes" partia a última letra a 390 px, linhas da Gestão com as pontas curvas, seletor de cor do ministério estreito, campo de data sem anel de foco no botão do calendário. Fotos: `inicio` e `inicio-claro` com o relógio em 2026-10-16, quando a líder não tem escala no dia, que é o estado da captura; `escalas`, `visao-geral` e `login` em 2026-10-15

@@ -162,6 +162,11 @@ O dia é o que mais aparece; "Confirmar" é o único botão cheio.
 | Luz e padrão em toda peça | Só no login e no topo do Início | y - AD-018 |
 | Hora como `18H30` | `18:30` | y - AD-016 |
 | Azul nunca em texto pequeno | Azul-céu nos textos clicáveis | y - AD-016 |
+| Início: nada abaixo de "Próxima escala" | Grupo "Depois", com as escalas seguintes | y - AD-019 |
+| Ícone de Gestão na barra sem marca | Ponto vermelho quando há pedido pendente | y - AD-019 |
+| Escalas: três funções na lista da data | Uma linha por função que a data tiver; nos dados de teste, também Vocal | y - AD-019 |
+| Escalas: card da data sem rodapé | Rodapé com linha e "Músicas" | y - AD-019 |
+| Visão geral: nada abaixo dos cartões | A frase "Só datas publicadas entram na conta..." | y - AD-019 |
 
 ## Sources
 

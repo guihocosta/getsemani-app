@@ -1,15 +1,15 @@
 # Visual do app a partir do Design System screens
 
 **Verifier**: independent sub-agent (author != verifier)
-**Round**: 1
-**HEAD**: 4318823
+**Round**: 2
+**HEAD**: 0d430d0
 
 | Screen | Compared with | Verdict | Finding |
 | --- | --- | --- | --- |
-| `captures/inicio.running.png` | `captures/inicio.png` | diverges | 2 rows differ |
-| `captures/inicio-claro.running.png` | `captures/inicio-claro.png` | diverges | 2 rows differ |
-| `captures/escalas.running.png` | `captures/escalas.png` | diverges | 3 rows differ |
-| `captures/visao-geral.running.png` | `captures/visao-geral.png` | diverges | 2 rows differ |
+| `captures/inicio.running.png` | `captures/inicio.png` | matches | |
+| `captures/inicio-claro.running.png` | `captures/inicio-claro.png` | matches | |
+| `captures/escalas.running.png` | `captures/escalas.png` | matches | |
+| `captures/visao-geral.running.png` | `captures/visao-geral.png` | matches | |
 | `captures/login.running.png` | `captures/login.png` | matches | |
 
 ### `captures/inicio.running.png`
@@ -28,9 +28,9 @@
 | título do grupo `PRÓXIMA ESCALA` | same | nota: 6 px mais abaixo |
 | card da próxima escala: `08` sobre `NOV`, `Bateria`, marcador, `Louvor · domingo, 18:00` | same | |
 | rodapé da próxima escala: `Ver escala`, `Músicas` e `Pedir troca` em azul à direita | same | |
-| arranjo abaixo da próxima escala: fundo vazio até a barra | differs | grupo `DEPOIS` com um card a mais (`15 NOV`, `Bateria`, `Louvor · domingo, 18:00`), esmaecido e cortado pela barra |
+| arranjo abaixo da próxima escala: fundo vazio até a barra | same | diferença confirmada (AD-019): grupo `DEPOIS` com um card a mais (`15 NOV`, `Bateria`, `Louvor · domingo, 18:00`), esmaecido e cortado pela barra |
 | barra flutuante: `Início` ativo, `Vagas`, `Escalas`, `Gestão`, `Perfil`, com ícones | same | |
-| ícone de `Gestão` na barra, sem marca | differs | ponto vermelho no canto do ícone |
+| ícone de `Gestão` na barra, sem marca | same | diferença confirmada (AD-019): ponto vermelho no canto do ícone |
 
 ### `captures/inicio-claro.running.png`
 
@@ -48,9 +48,9 @@
 | título do grupo `PRÓXIMA ESCALA` | same | nota: 6 px mais abaixo |
 | card da próxima escala: `08` sobre `NOV`, `Bateria`, marcador, `Louvor · domingo, 18:00` | same | |
 | rodapé da próxima escala: `Ver escala`, `Músicas` e `Pedir troca` em azul-escuro à direita | same | |
-| arranjo abaixo da próxima escala: fundo vazio até a barra | differs | grupo `DEPOIS` com um card a mais (`15 NOV`, `Bateria`, `Louvor · domingo, 18:00`), esmaecido e cortado pela barra |
+| arranjo abaixo da próxima escala: fundo vazio até a barra | same | diferença confirmada (AD-019): grupo `DEPOIS` com um card a mais (`15 NOV`, `Bateria`, `Louvor · domingo, 18:00`), esmaecido e cortado pela barra |
 | barra flutuante branca: `Início` ativo, `Vagas`, `Escalas`, `Gestão`, `Perfil`, com ícones | same | |
-| ícone de `Gestão` na barra, sem marca | differs | ponto vermelho no canto do ícone |
+| ícone de `Gestão` na barra, sem marca | same | diferença confirmada (AD-019): ponto vermelho no canto do ícone |
 
 ### `captures/escalas.running.png`
 
@@ -69,10 +69,10 @@
 | linhas de função: nome da função em cinza, pessoa em negrito, linha fina entre elas | same | nota: coluna das pessoas 8 px mais à direita; função 1 px abaixo da linha do nome |
 | `Bateria` / `Lia Lider` e `Teclado` / `João Pedro Almeida` | same | |
 | `Violão` / `— vaga aberta` em azul | same | |
-| lista termina em `Violão`: três funções | differs | quarta linha, `Vocal` / `Lia Lider` |
-| card termina depois da última função, sem rodapé | differs | rodapé com linha de lado a lado e o controle `Músicas` com ícone |
+| lista termina em `Violão`: três funções | same | diferença confirmada (AD-019): quarta linha, `Vocal` / `Lia Lider` |
+| card termina depois da última função, sem rodapé | same | diferença confirmada (AD-019): rodapé com linha de lado a lado e o controle `Músicas` com ícone |
 | barra flutuante: `Início`, `Vagas`, `Escalas` ativo, `Gestão`, `Perfil`, com ícones | same | |
-| ícone de `Gestão` na barra, sem marca | differs | ponto vermelho no canto do ícone |
+| ícone de `Gestão` na barra, sem marca | same | diferença confirmada (AD-019): ponto vermelho no canto do ícone |
 
 ### `captures/visao-geral.running.png`
 
@@ -89,9 +89,9 @@
 | cartão `Membros escalados`, `8/5`, `160% dos ativos` | same | |
 | cartão `Confirmações`, `100%`, `das escalações` | same | |
 | cartão `Faltas`, `100%` em vermelho, `sem check-in, em dias encerrados` | same | |
-| área abaixo dos cartões, sem texto | differs | frase em cinza: `Só datas publicadas entram na conta. Pessoa sem conta entra em escalações, mas não em confirmações nem faltas.` |
+| área abaixo dos cartões, sem texto | same | diferença confirmada (AD-019): frase em cinza: `Só datas publicadas entram na conta. Pessoa sem conta entra em escalações, mas não em confirmações nem faltas.` |
 | barra flutuante: `Início`, `Vagas`, `Escalas`, `Gestão` ativo, `Perfil`, com ícones | same | |
-| ícone de `Gestão` na barra, sem marca | differs | ponto vermelho no canto do ícone |
+| ícone de `Gestão` na barra, sem marca | same | diferença confirmada (AD-019): ponto vermelho no canto do ícone |
 
 ### `captures/login.running.png`
 
