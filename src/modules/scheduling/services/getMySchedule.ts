@@ -51,5 +51,6 @@ export async function getMySchedule(userId: string, from = startOfDay(new Date()
       status: a.status,
       checkedInAt: a.checkedInAt,
     }))
-    .sort((x, y) => x.date.getTime() - y.date.getTime());
+    // Duas funcoes na mesma data: sem o desempate a ordem vinha do banco e mudava a cada visita.
+    .sort((x, y) => x.date.getTime() - y.date.getTime() || x.role.localeCompare(y.role, "pt-BR"));
 }
