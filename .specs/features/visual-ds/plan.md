@@ -6,7 +6,7 @@
 
 O app usa a identidade anterior: azul `#2A78CD`, grafite `#141518`, o símbolo antigo no login, no menu e no ícone instalado. A igreja adotou identidade nova em dez/2026 e tem um design system (DS) publicado. Quem recebe a arte do culto no Instagram e abre o app vê duas marcas diferentes. Evidência: `app/globals.css` e `public/logo/simbolo-*.png`; as cores e a marca do DS não aparecem em nenhum arquivo do app.
 
-Os cards de escala também cansam a leitura. Cada um empilha até quatro botões do mesmo peso ("Ver escala", "Músicas", "Não posso", "Confirmar"), a hora em azul fino disputa com o nome da função, e o dia, que é o que muda de um card para outro, aparece no texto menor. Evidência: capturas atuais em `tests/e2e/__screens__/home-390-dark.png` e o pedido do usuário: "o visual dos cards pode melhorar...".
+Os cards de escala também cansam a leitura. Cada um empilha até quatro botões do mesmo peso ("Ver escala", "Músicas", "Não posso", "Confirmar"), a hora em azul fino disputa com o nome da função, e o dia, que é o que muda de um card para outro, aparece no texto menor. Evidência: a imagem `home-390-dark` do Início no commit `efe078f`, em `tests/e2e/__screens__`, e o pedido do usuário: "o visual dos cards pode melhorar...".
 
 Quando entregar: o app tem a cara da igreja, e o voluntário acha o dia da escala e o botão "Confirmar" de relance. Nenhuma função, rota ou permissão muda.
 

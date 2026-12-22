@@ -134,7 +134,8 @@ Proof: `npx playwright test tests/e2e/visual.spec.ts -g "icone do app"`
 **C39** - Manifest, offline, erro global e `theme-color` escuro usam `#0d0d0d`, o claro `#fafafa`; o símbolo antigo saiu dos arquivos e do código; o botão de tema troca na hora, fica salvo, e sem escolha o app abre escuro (AC 30, AC 31, AC 32)
 Proof: `npx vitest run tests/unit/marca.test.ts -t "preto fora do app"`
 Proof: `npx vitest run tests/unit/marca.test.ts -t "sem simbolo antigo"`
-Proof: `npx playwright test tests/e2e/marca.spec.ts -g "botao de tema|padrao escuro"`
+Proof: `npx playwright test tests/e2e/marca.spec.ts -g "botao de tema"`
+Proof: `npx playwright test tests/e2e/marca.spec.ts -g "padrao escuro"`
 
 ## Coverage
 
