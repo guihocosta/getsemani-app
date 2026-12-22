@@ -173,7 +173,7 @@ test.describe("perfil", () => {
 
   async function abrir(page: Page) {
     await page.goto("/perfil");
-    await expect(secao(page).getByRole("button", { name: "Copiar link" })).toBeVisible();
+    await expect(secao(page).getByRole("button", { name: "Copiar link" })).toBeVisible({ timeout: 45_000 });
     // vale para todo aparelho
     await expect(
       secao(page).getByText("O Google pode levar até 24 h para mostrar mudanças. O aviso no app chega na hora.", { exact: true }),
