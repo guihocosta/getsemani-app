@@ -136,6 +136,6 @@ Proof: `npx playwright test tests/e2e/agenda.spec.ts -g "troca do link falha no 
 
 - **Settled mid-build:** endereço da igreja, em 2026-12-21: "Rua Antônio Nobre Filho, 155 - Bairro Jabour, Vitória/ES"; AC 19: "Limitar ao log do app (Recomendado)"; `CLAUDE.md`: "Corrigir a linha (Recomendado)"
 - **Dispatched:** Verifier em `b1e4875`, returned: FAIL, 6 achados de prova e texto, nenhum de comportamento (sem screens: nenhum critério cita captura)
-- **Boundary:** C1-C27 fechados: unidade em `e5e8025`, e2e em `b1e4875`; C28 nas correções do Verifier
+- **Boundary:** C1-C27 fechados: unidade em `e5e8025`, e2e em `b1e4875`; C28 em `f4eb8c1`; provas e mutações verdes em `dd95044`
 - **Walked:** Vera Voluntaria (voluntária), Perfil → "Escalas na sua agenda": computador 1280 px claro e escuro, iPhone 390 px escuro, Android 390 px claro e 320 px escuro; botões certos por aparelho, sem rolagem lateral; em 320 px, "Copiar link" negado mostra o campo, "Gerar novo link" abre a confirmação e termina em "Link novo gerado. Adicione de novo na sua agenda."
 - **Abandoned:** none

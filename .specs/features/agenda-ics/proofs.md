@@ -1,8 +1,8 @@
 # agenda-ics proofs
 
-**HEAD**: f4eb8c1
-**Tree**: dirty - docs/superpowers/plans/2026-07-30-check-in-plan.md
-**Result**: 30 pass, 1 fail; mutations 3 killed, 0 not
+**HEAD**: dd95044
+**Tree**: dirty - .claude/settings.local.json
+**Result**: 29 pass, 2 fail; mutations 3 killed, 0 not
 
 | Check | Proof | Ran | Passed | Result |
 | --- | --- | --- | --- | --- |
@@ -24,12 +24,12 @@
 | C16 | `npx vitest run tests/unit/calendarLinks.test.ts -t "tres links"` | 1 | 1 | pass |
 | C17 | `npx playwright test tests/e2e/agenda.spec.ts -g "perfil no computador"` | 1 | - | pass |
 | C18 | `npx playwright test tests/e2e/agenda.spec.ts -g "perfil no iPhone"` | 1 | - | pass |
-| C19 | `npx playwright test tests/e2e/agenda.spec.ts -g "perfil no Android"` | 1 | - | pass |
-| C20 | `npx playwright test tests/e2e/agenda.spec.ts -g "copiar link"` | 1 | - | pass |
+| C19 | `npx playwright test tests/e2e/agenda.spec.ts -g "perfil no Android"` | count unknown | - | **fail** |
+| C20 | `npx playwright test tests/e2e/agenda.spec.ts -g "copiar link"` | 1 | - | **fail** |
 | C21 | `npx vitest run tests/unit/agendaRoute.test.ts -t "token invalido"` | 1 | 1 | pass |
 | C22 | `npx playwright test tests/e2e/agenda.spec.ts -g "token omitido"` | 1 | - | pass |
 | C22 | `npx vitest run tests/unit/prismaOmit.test.ts -t "client do app omite"` | 1 | 1 | pass |
-| C23 | `npx playwright test tests/e2e/agenda.spec.ts -g "gerar novo link"` | count unknown | - | **fail** |
+| C23 | `npx playwright test tests/e2e/agenda.spec.ts -g "gerar novo link"` | 1 | - | pass |
 | C24 | `npx playwright test tests/e2e/agenda.spec.ts -g "troca do link falha"` | 2 | - | pass |
 | C25 | `npx vitest run tests/unit/regenerateCalendarLink.test.ts -t "troca so o proprio link"` | 2 | 2 | pass |
 | C26 | `npx playwright test tests/e2e/agenda.spec.ts -g "um token por pessoa"` | 1 | - | pass |
