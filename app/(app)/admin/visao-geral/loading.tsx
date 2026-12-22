@@ -12,7 +12,7 @@ export default function Loading() {
       </div>
       <ul className="grid grid-cols-2 lg:grid-cols-3 gap-3">
         {Array.from({ length: 6 }, (_, i) => (
-          <li key={i} data-testid="esqueleto-cartao" className="rounded-2xl bg-surface border border-border p-5">
+          <li key={i} data-testid="esqueleto-cartao" className="rounded-card bg-surface p-[18px]">
             <div className="mb-2 h-3 w-16 rounded bg-surface-2" />
             <div className="mb-2 h-8 w-12 rounded bg-surface-2" />
             <div className="h-3 w-20 rounded bg-surface-2" />

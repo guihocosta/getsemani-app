@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Bell, Cake, Megaphone, Music } from "lucide-react";
+import { Cake, ChevronRight, Megaphone, Music } from "lucide-react";
 import { requireUser, isLeaderOfAny } from "@/modules/identity/services/authz";
 import { visibleMinistryIds, pendingMembershipCount } from "@/modules/identity/services/memberships";
 import { repertoireMinistries } from "@/modules/ministries/services/modules";
@@ -12,10 +12,10 @@ import { getMySchedule } from "@/modules/scheduling/services/getMySchedule";
 import { Card } from "@/ui/Card";
 import { EmptyState } from "@/ui/EmptyState";
 import { NavRow } from "@/ui/NavRow";
-import { fmtDate, fmtTime, dateKey } from "@/lib/time";
+import { dateKey } from "@/lib/time";
 import { homeSections } from "@/modules/scheduling/domain/homeSections";
 import { AllocationActions } from "./AllocationActions";
-import { OccurrenceLinks } from "./OccurrenceLinks";
+import { EscalaCard } from "./EscalaCard";
 import { UpcomingCarousel } from "./UpcomingCarousel";
 import { InstallPopup } from "./InstallPopup";
 import { PendingConfirmationsCard } from "./PendingConfirmationsCard";
@@ -52,20 +52,21 @@ export default async function HomePage() {
   return (
     <div>
       <InstallPopup />
-      <header className="mb-6">
+      <header className="mb-[22px]">
         <p className="text-sm text-text-muted">Olá,</p>
-        <h1 className="text-3xl text-text">{user.name.split(" ")[0]}</h1>
+        <h1 className="mt-3 text-text">{user.name.split(" ")[0]}</h1>
       </header>
 
       {showGestaoResumo && (
-        <Card className="mb-8">
-          <NavRow
-            href="/solicitacoes"
-            label="Solicitações"
-            subtitle={pendingCount > 0 ? `${pendingCount} pendente(s)` : "Nenhum pedido pendente"}
-            Icon={Bell}
-          />
-        </Card>
+        <Link href="/solicitacoes" className="mb-[26px] block rounded-card">
+          <Card className="flex min-h-14 items-center gap-2.5 py-2!">
+            <span className="text-[15px] font-medium text-text">Solicitações</span>
+            <span className="ml-auto text-right text-sm text-text-muted">
+              {pendingCount > 0 ? `${pendingCount} pendente(s)` : "Nenhum pedido pendente"}
+            </span>
+            <ChevronRight size={18} strokeWidth={1.6} className="shrink-0 text-text" aria-hidden />
+          </Card>
+        </Link>
       )}
 
       {pendingItems.length > 0 && <PendingConfirmationsCard items={pendingItems} />}
@@ -84,37 +85,24 @@ export default async function HomePage() {
       {futureItems.length > 0 && (
         <>
           <h2 className="eyebrow mb-3">Próxima escala</h2>
-          <Card
-            data-testid="card-escala"
-            className="mb-8 flex flex-col border-l-4"
-            style={{ borderLeftColor: futureItems[0].ministryColor }}
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="eyebrow text-primary">{futureItems[0].ministry}</p>
-                <p className="text-xl text-text">{futureItems[0].role}</p>
-                <p className="text-sm text-text-muted">{fmtDate(futureItems[0].date)}</p>
-              </div>
-              <p className="font-title text-3xl text-primary">{fmtTime(futureItems[0].date)}</p>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 mt-3">
-              <OccurrenceLinks
-                occurrenceId={futureItems[0].occurrenceId}
-                repertoireEnabled={futureItems[0].repertoireEnabled}
-              />
-              <AllocationActions
-                allocationId={futureItems[0].allocationId}
-                status={futureItems[0].status}
-                hasSwapOpen={futureItems[0].hasSwapOpen}
-                swapRequestId={futureItems[0].swapRequestId}
-              />
-            </div>
-          </Card>
+          <div className="mb-[26px]">
+            <EscalaCard
+              item={futureItems[0]}
+              footer={
+                <AllocationActions
+                  allocationId={futureItems[0].allocationId}
+                  status={futureItems[0].status}
+                  hasSwapOpen={futureItems[0].hasSwapOpen}
+                  swapRequestId={futureItems[0].swapRequestId}
+                />
+              }
+            />
+          </div>
 
           {futureItems.length > 1 && (
             <>
               <h2 className="eyebrow mb-3">Depois</h2>
-              <div className="mb-8">
+              <div className="mb-[26px]">
                 <UpcomingCarousel items={futureItems.slice(1)} todayKey={todayKey} />
               </div>
             </>
@@ -130,7 +118,7 @@ export default async function HomePage() {
               <li key={a.id}>
                 <Link href="/avisos">
                   <Card className="py-3">
-                    <p className="eyebrow text-primary">{a.ministry}</p>
+                    <p className="eyebrow">{a.ministry}</p>
                     <p className="text-text break-all">{a.title}</p>
                     <p className="text-sm text-text-muted line-clamp-2">{a.body}</p>
                   </Card>

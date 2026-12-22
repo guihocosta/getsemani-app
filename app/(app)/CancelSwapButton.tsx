@@ -28,11 +28,11 @@ export function CancelSwapButton({ swapRequestId }: { swapRequestId: string }) {
     <div className="text-right">
       {dialog}
       <button
-        className="text-xs text-text-muted underline underline-offset-2 disabled:opacity-40"
+        className="min-h-[50px] text-[13px] font-bold text-text-muted hover:text-text disabled:opacity-40"
         disabled={pending}
         onClick={cancel}
       >
-        cancelar troca
+        Cancelar troca
       </button>
       {error && <p className="text-xs text-danger mt-1">{error}</p>}
     </div>

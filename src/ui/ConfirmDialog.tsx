@@ -68,8 +68,8 @@ export function useConfirm() {
                 className={
                   "h-12 w-12 rounded-2xl flex items-center justify-center mb-3 " +
                   (state.tone === "danger"
-                    ? "bg-danger/10 text-danger ring-1 ring-danger/25"
-                    : "bg-accent-soft text-primary ring-1 ring-primary/20")
+                    ? "bg-danger/10 text-danger"
+                    : "bg-accent-soft text-primary")
                 }
               >
                 <AlertTriangle size={22} strokeWidth={1.8} />

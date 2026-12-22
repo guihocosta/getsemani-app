@@ -87,7 +87,7 @@ describe("getOccurrenceTeam", () => {
     expect(t.ministry).toBe("Louvor");
     expect(t.title).toBe("Culto Louvor");
     expect(t.repertoireEnabled).toBe(true);
-    expect(t.ministryColor).toBe("#2a78cd");
+    expect(t.ministryColor).toBe("#4260e6");
   });
 
   describe("acesso a data", () => {

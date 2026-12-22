@@ -41,6 +41,12 @@ export function fmtDateTime(d: Date): string {
   return `${fmtDate(d)} · ${fmtTime(d)}`;
 }
 
+// Partes da data para o card de escala: "08", "NOV", "domingo", "18:00".
+export function dateParts(d: Date): { day: string; month: string; weekday: string; time: string } {
+  const f = (padrao: string) => formatInTimeZone(d, APP_TZ, padrao, { locale: ptBR });
+  return { day: f("dd"), month: f("MMM").slice(0, 3).toUpperCase(), weekday: f("EEEE"), time: fmtTime(d) };
+}
+
 export function dateKey(d: Date): string {
   return formatInTimeZone(d, APP_TZ, "yyyy-MM-dd");
 }

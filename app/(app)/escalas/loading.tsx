@@ -14,7 +14,7 @@ export default function Loading() {
           <div key={i} className="aspect-square rounded-xl bg-surface-2" />
         ))}
       </div>
-      <div className="rounded-2xl bg-surface border border-border p-5">
+      <div className="rounded-card bg-surface p-[18px]">
         <div className="mb-2 h-4 w-40 rounded bg-surface-2" />
         <div className="mb-4 h-3 w-24 rounded bg-surface-2" />
         <div className="flex flex-col gap-2">

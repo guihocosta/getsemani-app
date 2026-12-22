@@ -5,11 +5,11 @@ describe("ministryColor", () => {
   it.each([
     ["#e0605a", "#e0605a"],
     ["#E0605A", "#E0605A"],
-    [null, "#2a78cd"],
-    ["", "#2a78cd"],
-    ["red", "#2a78cd"],
-    ["#12345", "#2a78cd"],
-    ["#123456;x", "#2a78cd"],
+    [null, "#4260e6"],
+    ["", "#4260e6"],
+    ["red", "#4260e6"],
+    ["#12345", "#4260e6"],
+    ["#123456;x", "#4260e6"],
   ])("cor do ministerio: %s -> %s", (salva, esperada) => {
     expect(ministryColor(salva)).toBe(esperada);
   });

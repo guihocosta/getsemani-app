@@ -6,6 +6,7 @@ import { ledMinistryIds } from "@/modules/identity/services/memberships";
 import { overviewData } from "@/modules/reports/services/reports";
 import { OVERVIEW_PERIODS, overviewPeriod, summarizeOverview, fmtPct } from "@/modules/reports/domain/overview";
 import { Card } from "@/ui/Card";
+import { chipClass } from "@/ui/chip";
 import { startOfDay } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
@@ -49,20 +50,19 @@ export default async function VisaoGeralPage({
 
   return (
     <div>
-      <Link href="/admin" className="inline-flex items-center gap-1 text-sm text-text-muted mb-4">
+      <Link href="/admin" className="flex w-fit items-center gap-1 text-sm text-text-muted hover:text-text min-h-11 -mt-5 mb-2">
         <ChevronLeft size={16} strokeWidth={1.8} />
         Gestão
       </Link>
-      <h1 className="text-3xl text-text mb-4">Visão geral</h1>
+      <h1 className="text-text mb-4">Visão geral</h1>
 
-      <div data-no-swipe className="flex gap-2 overflow-x-auto pb-1 mb-6">
+      <div data-no-swipe className="flex gap-2 overflow-x-auto pb-1 mb-3.5">
         {OVERVIEW_PERIODS.map((p) => (
           <Link
             key={p.key}
             href={`/admin/visao-geral?periodo=${p.key}`}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ${
-              p.key === key ? "bg-accent-soft text-primary ring-primary/30" : "bg-surface-2 text-text-muted ring-border"
-            }`}
+            aria-current={p.key === key ? "page" : undefined}
+            className={chipClass(p.key === key)}
           >
             {p.label}
           </Link>
@@ -72,10 +72,10 @@ export default async function VisaoGeralPage({
       <ul className="grid grid-cols-2 lg:grid-cols-3 gap-3">
         {cards.map((c) => (
           <li key={c.label}>
-            <Card className="h-full">
-              <p className="eyebrow mb-1">{c.label}</p>
-              <p className={`font-title text-3xl ${c.danger ? "text-danger" : "text-primary"}`}>{c.value}</p>
-              <p className="text-xs text-text-muted mt-1">{c.hint}</p>
+            <Card className="h-full min-h-[130px] p-4!">
+              <p className="text-[13px] leading-normal text-text-muted">{c.label}</p>
+              <p className={`font-title my-2 text-[28px] leading-[1.05] ${c.danger ? "text-danger" : "text-text"}`}>{c.value}</p>
+              <p className="text-[13px] leading-normal text-text-muted">{c.hint}</p>
             </Card>
           </li>
         ))}

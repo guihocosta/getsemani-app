@@ -19,7 +19,9 @@ export type MonthOccurrenceItem = {
   dayKey: string; // yyyy-MM-dd
   startsAt: string; // ISO UTC
   time: string; // HH:mm (APP_TZ)
-  title: string;
+  title: string; // ministerio e escala juntos, para o texto do WhatsApp
+  ministry: string;
+  name: string;
   when: string;
   slots: {
     slotId: string;
@@ -75,6 +77,8 @@ export async function listMonthOccurrences(
     startsAt: o.date.toISOString(),
     time: fmtTime(o.date),
     title: `${o.schedule.ministry.name} · ${o.schedule.title}`,
+    ministry: o.schedule.ministry.name,
+    name: o.schedule.title,
     when: `${fmtDate(o.date)} · ${fmtTime(o.date)}`,
     // Mesma ordem das linhas do panorama; sem ela, a ordem seguia o roleId.
     slots: [...o.slots].sort((a, b) => a.role.name.localeCompare(b.role.name, "pt-BR")).map((s) => ({

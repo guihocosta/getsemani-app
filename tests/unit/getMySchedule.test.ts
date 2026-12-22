@@ -67,7 +67,7 @@ describe("getMySchedule: cor", () => {
 
     const items = await getMySchedule("u1", new Date("2026-10-02T03:00:00Z"));
 
-    expect(items.map((i) => i.ministryColor)).toEqual(["#e0605a", "#2a78cd"]);
+    expect(items.map((i) => i.ministryColor)).toEqual(["#e0605a", "#4260e6"]);
   });
 });
 

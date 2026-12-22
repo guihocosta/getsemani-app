@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { Card } from "@/ui/Card";
+import { chipClass } from "@/ui/chip";
 import { Badge } from "@/ui/Badge";
 import { Button } from "@/ui/Button";
 import { MENSAGENS } from "@/lib/actionError";
@@ -137,11 +138,8 @@ export function SongList({
                   key={c ?? "todas"}
                   type="button"
                   onClick={() => setCategory(c)}
-                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ${
-                    category === c
-                      ? "bg-accent-soft text-primary ring-primary/30"
-                      : "bg-surface-2 text-text-muted ring-border"
-                  }`}
+                  aria-pressed={category === c}
+                  className={chipClass(category === c)}
                 >
                   {c ?? "Todas"}
                 </button>

@@ -28,7 +28,7 @@ export default async function MinisteriosAdminPage() {
 
   return (
     <div>
-      <h1 className="text-3xl text-text mb-6">Ministérios</h1>
+      <h1 className="text-text mb-6">Ministérios</h1>
 
       {user.isAdmin && <CreateMinistryForm />}
 

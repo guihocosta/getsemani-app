@@ -100,9 +100,9 @@ export function SetlistEditor({
           {entries.map((e, i) => (
             <li key={e.entryId}>
               <Card className="flex items-start gap-3">
-                <span className="font-title text-xl text-primary w-6 shrink-0">{i + 1}</span>
+                <span className="font-title text-xl leading-[44px] text-text w-9 shrink-0">{i + 1}</span>
                 <div className="flex-1 min-w-0">
-                  <Link href={`/repertorio/${e.songId}`} className="text-text">
+                  <Link href={`/repertorio/${e.songId}`} className="flex min-h-11 items-center text-text">
                     {e.title}
                   </Link>
                   <p className="text-xs text-text-muted">
@@ -117,7 +117,7 @@ export function SetlistEditor({
                       aria-label="Mover para cima"
                       disabled={pending || i === 0}
                       onClick={() => run(() => moveInSetlistAction(occurrenceId, e.entryId, "up"))}
-                      className="h-9 w-9 flex items-center justify-center text-text-muted disabled:opacity-30"
+                      className="h-11 w-11 flex items-center justify-center text-text-muted disabled:opacity-30"
                     >
                       <ArrowUp size={16} strokeWidth={1.8} />
                     </button>
@@ -126,7 +126,7 @@ export function SetlistEditor({
                       aria-label="Mover para baixo"
                       disabled={pending || i === entries.length - 1}
                       onClick={() => run(() => moveInSetlistAction(occurrenceId, e.entryId, "down"))}
-                      className="h-9 w-9 flex items-center justify-center text-text-muted disabled:opacity-30"
+                      className="h-11 w-11 flex items-center justify-center text-text-muted disabled:opacity-30"
                     >
                       <ArrowDown size={16} strokeWidth={1.8} />
                     </button>
@@ -135,7 +135,7 @@ export function SetlistEditor({
                       aria-label="Remover da escala"
                       disabled={pending}
                       onClick={() => run(() => removeFromSetlistAction(occurrenceId, e.entryId))}
-                      className="h-9 w-9 flex items-center justify-center text-danger disabled:opacity-30"
+                      className="h-11 w-11 flex items-center justify-center text-danger disabled:opacity-30"
                     >
                       <X size={16} strokeWidth={1.8} />
                     </button>

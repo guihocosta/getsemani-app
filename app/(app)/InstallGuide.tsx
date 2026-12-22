@@ -43,7 +43,7 @@ function Seta({ position }: { position: "bottom" | "top" }) {
       animate={{ y: position === "bottom" ? [0, 8, 0] : [0, -8, 0] }}
       transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
     >
-      <span className="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white shadow-premium">
+      <span className="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
         {position === "bottom" ? "aqui embaixo ↓" : "aqui em cima ↑"}
       </span>
     </motion.div>

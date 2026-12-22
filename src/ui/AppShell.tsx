@@ -6,7 +6,8 @@ import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { cn } from "./cn";
 import { activeHref, isWideRoute, navItems } from "./navItems";
-import { Simbolo } from "./Simbolo";
+import { Luz } from "./Luz";
+import { Marca } from "./Marca";
 import { SwipeNav } from "./SwipeNav";
 
 export function AppShell({
@@ -30,12 +31,14 @@ export function AppShell({
 
   return (
     <div className="min-h-dvh mx-auto max-w-md lg:mx-0 lg:max-w-none lg:pl-60 flex flex-col pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+      {pathname === "/" && <Luz className="lg:left-60" />}
+
       <nav
         aria-label="Menu lateral"
         className="hidden lg:flex fixed inset-y-0 left-0 z-20 w-60 flex-col gap-1 overflow-y-auto border-r border-border bg-surface px-3 py-6"
       >
         <div className="px-3 mb-4">
-          <Simbolo alt="Getsêmani" className="h-8" />
+          <Marca alt="Getsêmani" className="w-28" />
         </div>
         {items.map(({ href, label, Icon }) => {
           const active = href === activeItem;
@@ -45,7 +48,7 @@ export function AppShell({
               href={href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+                "flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
                 active ? "bg-accent-soft text-primary" : "text-text-muted hover:bg-surface-2 hover:text-text",
               )}
             >
@@ -59,7 +62,7 @@ export function AppShell({
         })}
       </nav>
 
-      <main className="flex-1 pb-[calc(8rem+env(safe-area-inset-bottom))] px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] lg:px-8 lg:py-8">
+      <main className="relative flex-1 pb-[calc(8rem+env(safe-area-inset-bottom))] px-4 pt-[calc(1.75rem+env(safe-area-inset-top))] lg:px-8 lg:py-8">
         <div className={cn("lg:mx-auto", isWideRoute(pathname) ? "lg:max-w-6xl" : "lg:max-w-md")}>
           <SwipeNav tabs={nav.map((n) => n.href)}>
             <motion.div
@@ -81,7 +84,7 @@ export function AppShell({
       <nav className="lg:hidden fixed z-20 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] inset-x-0 px-6 mx-auto max-w-md">
         <ul
           className={cn(
-            "grid bg-surface/70 backdrop-blur-3xl rounded-[2rem] ring-1 ring-border/60 shadow-[0_25px_60px_-15px_rgba(15,23,42,0.25)]",
+            "grid bg-surface rounded-[2rem] border border-border",
             nav.length === 5 ? "grid-cols-5" : "grid-cols-4",
           )}
         >
@@ -92,28 +95,19 @@ export function AppShell({
               <li key={href} className="relative">
                 <Link
                   href={href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative z-10 flex flex-col items-center gap-1 py-3 text-[10px] font-semibold transition-colors",
-                    active ? "text-primary" : "text-text-muted hover:text-text",
+                    "flex flex-col items-center gap-[5px] rounded-[2rem] py-3 text-[10px] leading-tight transition-colors",
+                    active ? "font-bold text-text" : "font-medium text-text-muted hover:text-text",
                   )}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-1.5 -z-10 rounded-2xl bg-accent-soft"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative">
+                  <span className={cn("relative", active && "text-primary")}>
                     <Icon size={20} strokeWidth={1.8} />
                     {showPendingDot && (
                       <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-danger" />
                     )}
                   </span>
                   {label}
-                  {active && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_10px_rgba(48,142,240,0.5)]" />
-                  )}
                 </Link>
               </li>
             );

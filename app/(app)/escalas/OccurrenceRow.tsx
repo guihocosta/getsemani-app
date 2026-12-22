@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import Link from "next/link";
-import { CheckCircle2, Music, RotateCcw } from "lucide-react";
+import { CheckCircle2, RotateCcw } from "lucide-react";
 import { Card } from "@/ui/Card";
 import { Badge } from "@/ui/Badge";
+import { MinistryMark } from "@/ui/MinistryMark";
 import { useConfirm } from "@/ui/ConfirmDialog";
 import {
   allocateAction,
@@ -21,6 +21,7 @@ import {
   remindPendingAction,
   type AllocationCandidate,
 } from "./actions";
+import { OccurrenceLinks } from "../OccurrenceLinks";
 import { OccurrenceMenu } from "./OccurrenceMenu";
 import { SlotDetailSheet } from "./SlotDetailSheet";
 import { repeatOutcome } from "./repeatOutcome";
@@ -62,6 +63,8 @@ export function OccurrenceRow(props: {
   published: boolean;
   repertoireEnabled: boolean;
   title: string;
+  ministry: string;
+  name: string;
   ministryColor: string;
   when: string;
   time: string;
@@ -442,18 +445,24 @@ export function OccurrenceRow(props: {
         time={props.time}
         onRetimed={() => props.onChanged()}
       />
-      <Card data-testid="cartao-data" className="border-l-4" style={{ borderLeftColor: props.ministryColor }}>
-        <div className="flex items-start justify-between mb-3">
-          <div>
-            <p className="text-sm text-text flex items-center gap-1.5 flex-wrap">
-              {props.title}
+      <Card data-testid="cartao-data" >
+        <div className="flex items-center gap-4 mb-4">
+          <p data-testid="card-hora" className="font-title shrink-0 text-[22px] leading-none text-text">
+            {props.time}
+          </p>
+          <div className="min-w-0 flex-1 wrap-anywhere">
+            <p className="text-lg font-medium leading-[1.3] text-text flex items-center gap-1.5 flex-wrap">
+              {props.name}
               {!props.published && (
                 <Badge tone="muted" className="text-[10px]">
                   rascunho
                 </Badge>
               )}
             </p>
-            <p className="text-xs text-text-muted">{props.when}</p>
+            <p className="text-sm leading-normal text-text-muted">
+              <MinistryMark color={props.ministryColor} className="mr-2" />
+              {props.ministry}
+            </p>
           </div>
           {props.canManage && (
             <OccurrenceMenu
@@ -482,11 +491,11 @@ export function OccurrenceRow(props: {
           </p>
         )}
 
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col">
           {props.slots
             .filter((s) => s.active)
             .map((s) => (
-              <li key={s.slotId}>
+              <li key={s.slotId} className="border-t border-border">
                 <button
                   type="button"
                   disabled={!props.canManage}
@@ -495,7 +504,7 @@ export function OccurrenceRow(props: {
                 >
                   <span className="text-sm text-text-muted w-24 shrink-0">{s.role}</span>
                   {s.allocatedName ? (
-                    <span className="text-sm text-text flex-1 flex items-center gap-1.5 flex-wrap">
+                    <span className="text-[15px] font-medium text-text flex-1 flex items-center gap-1.5 flex-wrap">
                       {s.allocatedName}
                       {s.isGuest && (
                         <Badge tone="info" className="text-[10px]">
@@ -530,7 +539,7 @@ export function OccurrenceRow(props: {
                     </span>
                   ) : (
                     <span
-                      className={`text-sm flex-1 ${props.canManage ? "text-primary font-medium" : "text-text-muted"}`}
+                      className={`text-sm flex-1 ${props.canManage ? "text-primary font-bold" : "text-text-muted"}`}
                     >
                       — vaga aberta
                     </span>
@@ -539,16 +548,6 @@ export function OccurrenceRow(props: {
               </li>
             ))}
         </ul>
-
-        {props.repertoireEnabled && (
-          <Link
-            href={`/repertorio/escala/${props.occurrenceId}`}
-            className="mt-2 min-h-11 inline-flex items-center gap-1.5 text-sm text-primary font-medium"
-          >
-            <Music size={14} strokeWidth={1.8} />
-            Músicas
-          </Link>
-        )}
 
         {props.canManage && props.slots.some((s) => !s.active) && (
           <ul className="flex flex-col gap-1 mt-3 pt-3 border-t border-border">
@@ -569,6 +568,12 @@ export function OccurrenceRow(props: {
                 </li>
               ))}
           </ul>
+        )}
+
+        {props.repertoireEnabled && (
+          <div className="-mx-[18px] -mb-[18px] mt-2 border-t border-border px-[18px]">
+            <OccurrenceLinks occurrenceId={props.occurrenceId} repertoireEnabled showTeam={false} />
+          </div>
         )}
       </Card>
     </li>

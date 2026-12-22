@@ -10,7 +10,7 @@ export function RequestSwapButton({ allocationId }: { allocationId: string }) {
   return (
     <div className="text-right">
       <button
-        className="text-xs text-primary underline underline-offset-2 disabled:opacity-40"
+        className="min-h-[50px] text-[13px] font-bold text-primary disabled:opacity-40"
         disabled={pending}
         onClick={() =>
           start(async () => {
@@ -19,7 +19,7 @@ export function RequestSwapButton({ allocationId }: { allocationId: string }) {
           })
         }
       >
-        pedir troca
+        Pedir troca
       </button>
       {error && <p className="text-xs text-danger mt-1">{error}</p>}
     </div>

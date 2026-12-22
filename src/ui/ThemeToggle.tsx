@@ -9,7 +9,7 @@ function applyTheme(dark: boolean) {
   localStorage.setItem("theme", dark ? "dark" : "light");
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", dark ? "#141518" : "#f4f6f9");
+    ?.setAttribute("content", dark ? "#0d0d0d" : "#fafafa");
 }
 
 export function ThemeToggle({ className }: { className?: string }) {
@@ -19,13 +19,13 @@ export function ThemeToggle({ className }: { className?: string }) {
     setDark(document.documentElement.classList.contains("dark"));
   }, []);
 
-  if (dark === null) return <div className={cn("h-5 w-5", className)} />;
+  if (dark === null) return <div className={cn("h-11 w-11", className)} />;
 
   return (
     <button
       type="button"
       aria-label={dark ? "Ativar tema claro" : "Ativar tema escuro"}
-      className={cn("text-text-muted hover:text-text transition-colors", className)}
+      className={cn("flex h-11 w-11 items-center justify-center text-text-muted hover:text-text transition-colors", className)}
       onClick={() => {
         applyTheme(!dark);
         setDark(!dark);

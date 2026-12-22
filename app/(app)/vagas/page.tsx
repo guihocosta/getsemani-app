@@ -118,7 +118,7 @@ export default async function VagasPage() {
             <Card className="flex items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-0.5">
-                  <p className="eyebrow text-primary">{it.ministry}</p>
+                  <p className="eyebrow">{it.ministry}</p>
                   <Badge tone={it.kind === "free" ? "info" : "muted"} className="text-[9px]">
                     {it.kind === "free" ? "vaga" : "troca"}
                   </Badge>
@@ -137,7 +137,7 @@ export default async function VagasPage() {
   return (
     <div>
       <header className="mb-6">
-        <h1 className="text-3xl text-text">Vagas</h1>
+        <h1 className="text-text">Vagas</h1>
         <p className="text-sm text-text-muted mt-0.5">Vagas abertas e pedidos de troca</p>
       </header>
 

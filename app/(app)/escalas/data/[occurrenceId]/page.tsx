@@ -4,6 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import { getOccurrenceTeam, isTeamMissingOrDenied } from "@/modules/scheduling/services/getOccurrenceTeam";
 import { Card } from "@/ui/Card";
 import { Badge } from "@/ui/Badge";
+import { MinistryMark } from "@/ui/MinistryMark";
 import { fmtDateTime } from "@/lib/time";
 import { OccurrenceLinks } from "../../../OccurrenceLinks";
 
@@ -22,28 +23,23 @@ export default async function OccurrenceTeamPage({ params }: { params: Promise<{
 
   return (
     <div>
-      <Link href="/" className="inline-flex items-center gap-1 text-sm text-text-muted mb-4 min-h-11">
+      <Link href="/" className="flex w-fit items-center gap-1 text-sm text-text-muted hover:text-text min-h-11 -mt-5 mb-2">
         <ChevronLeft size={16} strokeWidth={1.8} />
         Início
       </Link>
       <header className="mb-6">
-        <p className="eyebrow text-primary flex items-center gap-2">
-          <span
-            data-testid="cor-ministerio"
-            aria-hidden
-            className="h-2.5 w-2.5 rounded-full"
-            style={{ backgroundColor: team.ministryColor }}
-          />
+        <p className="eyebrow mb-1.5 flex items-center gap-2">
+          <MinistryMark color={team.ministryColor} />
           {team.ministry}
         </p>
-        <h1 className="text-3xl text-text">{team.title}</h1>
+        <h1 className="titulo-digitado text-text">{team.title}</h1>
         <p data-testid="data-escala" className="text-sm text-text-muted">
           {fmtDateTime(team.date)}
         </p>
       </header>
 
       <h2 className="eyebrow mb-3">Equipe</h2>
-      <Card className="mb-6 border-l-4" style={{ borderLeftColor: team.ministryColor }}>
+      <Card className="mb-6">
         <ul className="flex flex-col divide-y divide-border">
           {team.slots.map((s) => (
             <li key={s.slotId} data-testid="vaga-equipe" className="flex items-center gap-2 py-2.5 min-h-11">

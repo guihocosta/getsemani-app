@@ -6,6 +6,7 @@ import { listMonthOccurrences } from "@/modules/scheduling/services/listMonthOcc
 import { ledMinistryIds, visibleMinistryIds } from "@/modules/identity/services/memberships";
 import { buildPanorama, pickMinistry } from "@/modules/scheduling/domain/panorama";
 import { Badge } from "@/ui/Badge";
+import { chipClass } from "@/ui/chip";
 import { EmptyState } from "@/ui/EmptyState";
 import { dateKey, monthLabel, monthWindow, parseMonthParam } from "@/lib/time";
 
@@ -42,7 +43,7 @@ export default async function PanoramaPage({
   const ministry = pickMinistry(visible, ministerio);
 
   const voltar = (
-    <Link href="/escalas" className="inline-flex items-center gap-1 text-sm text-text-muted mb-4">
+    <Link href="/escalas" className="flex w-fit items-center gap-1 text-sm text-text-muted hover:text-text min-h-11 -mt-5 mb-2">
       <ChevronLeft size={16} strokeWidth={1.8} />
       Escalas
     </Link>
@@ -52,7 +53,7 @@ export default async function PanoramaPage({
     return (
       <div>
         {voltar}
-        <h1 className="text-3xl text-text mb-6">Panorama</h1>
+        <h1 className="text-text mb-6">Panorama</h1>
         <EmptyState title="Você ainda não participa de nenhum ministério" subtitle="Peça acesso a um admin." />
       </div>
     );
@@ -66,7 +67,7 @@ export default async function PanoramaPage({
   return (
     <div>
       {voltar}
-      <h1 className="text-3xl text-text mb-4">Panorama</h1>
+      <h1 className="text-text mb-4">Panorama</h1>
 
       {visible.length > 1 && (
         <div data-no-swipe className="flex gap-2 overflow-x-auto pb-1 mb-4">
@@ -74,11 +75,8 @@ export default async function PanoramaPage({
             <Link
               key={m.id}
               href={href(mesAtual, m.id)}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ${
-                m.id === ministry.id
-                  ? "bg-accent-soft text-primary ring-primary/30"
-                  : "bg-surface-2 text-text-muted ring-border"
-              }`}
+              aria-current={m.id === ministry.id ? "true" : undefined}
+              className={chipClass(m.id === ministry.id)}
             >
               {m.name}
             </Link>

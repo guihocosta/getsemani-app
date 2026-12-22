@@ -6,14 +6,16 @@ function makeItem(overrides: Partial<Item> = {}): Item {
     occurrenceId: "occ-1",
     scheduleId: "sched-1",
     ministryId: "min-1",
-    ministryColor: "#2a78cd",
+    ministryColor: "#4260e6",
     rotationCycle: null,
     published: true,
     repertoireEnabled: false,
     startsAt: "2026-10-18T21:00:00.000Z",
     time: "19:00",
     dayKey: "2026-07-27",
-    title: "Culto",
+    title: "Louvor · Culto",
+    ministry: "Louvor",
+    name: "Culto",
     when: "27/07 10:00",
     slots: [
       {

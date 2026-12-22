@@ -19,7 +19,7 @@ export default async function RepertorioPage() {
 
   return (
     <div>
-      <h1 className="text-3xl text-text mb-6">Repertório</h1>
+      <h1 className="text-text mb-6">Repertório</h1>
       <SongList songs={songs} ministries={ministries} manageable={manageable} />
       {emptyMessage && (
         <EmptyState

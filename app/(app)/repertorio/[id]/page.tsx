@@ -20,7 +20,7 @@ export default async function SongPage({ params }: { params: Promise<{ id: strin
 
   return (
     <div>
-      <Link href="/repertorio" className="inline-flex items-center gap-1 text-sm text-text-muted mb-4">
+      <Link href="/repertorio" className="flex w-fit items-center gap-1 text-sm text-text-muted hover:text-text min-h-11 -mt-5 mb-2">
         <ChevronLeft size={16} strokeWidth={1.8} />
         Repertório
       </Link>

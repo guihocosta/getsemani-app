@@ -38,7 +38,7 @@ export function SelfAllocateButton({ slotId }: { slotId: string }) {
         Pegar
       </Button>
       {msg && (
-        <div className="mt-1 text-xs text-primary max-w-[9rem]">
+        <div className="mt-1 text-xs text-text max-w-[9rem]">
           {msg}
           {confirming && (
             <button className="block underline underline-offset-2 mt-1" onClick={() => go(true)}>
@@ -69,7 +69,7 @@ export function ClaimSwapButton({ swapRequestId }: { swapRequestId: string }) {
       >
         Assumir
       </Button>
-      {msg && <div className="mt-1 text-xs text-primary">{msg}</div>}
+      {msg && <div className="mt-1 text-xs text-text">{msg}</div>}
     </div>
   );
 }

@@ -43,7 +43,8 @@ export default async function AniversariantesPage({
 
   return (
     <div>
-      <h1 className="text-3xl text-text mb-4">Aniversariantes</h1>
+      {/* Sem espacamento extra: a palavra ocupa a linha inteira a 390 px. */}
+      <h1 className="tracking-normal! text-text mb-4">Aniversariantes</h1>
 
       <div className="flex items-center justify-between mb-4">
         <Link
@@ -73,7 +74,7 @@ export default async function AniversariantesPage({
           <ul className="flex flex-col divide-y divide-border">
             {people.map((p) => (
               <li key={p.userId} className="flex items-center gap-3 py-2.5">
-                <span className="font-title text-xl text-primary w-8 shrink-0">{p.day}</span>
+                <span className="font-title text-xl text-text w-10 shrink-0">{p.day}</span>
                 <span className="text-text flex-1">{p.name}</span>
                 {isBirthdayToday(p.day, month, todayKey) && (
                   <Badge tone="info" className="text-[10px]">

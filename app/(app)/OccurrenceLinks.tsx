@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { Music, Users } from "lucide-react";
 
-const botao =
-  "min-h-11 inline-flex items-center gap-1.5 rounded-xl px-3 text-sm font-semibold " +
-  "bg-surface-2 text-text border border-border hover:bg-border/70 transition-colors";
+const atalho =
+  "min-h-[50px] inline-flex items-center gap-2 text-[13px] font-bold text-text hover:text-primary transition-colors";
 
 // Atalhos de um cartao de escala: a pagina da data e, com repertorio, as musicas.
 export function OccurrenceLinks({
@@ -16,16 +15,16 @@ export function OccurrenceLinks({
   showTeam?: boolean;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-x-[22px]">
       {showTeam && (
-        <Link href={`/escalas/data/${occurrenceId}`} className={botao}>
-          <Users size={16} strokeWidth={1.8} aria-hidden />
+        <Link href={`/escalas/data/${occurrenceId}`} className={atalho}>
+          <Users size={18} strokeWidth={1.6} className="text-text-muted" aria-hidden />
           Ver escala
         </Link>
       )}
       {repertoireEnabled && (
-        <Link href={`/repertorio/escala/${occurrenceId}`} className={botao}>
-          <Music size={16} strokeWidth={1.8} aria-hidden />
+        <Link href={`/repertorio/escala/${occurrenceId}`} className={atalho}>
+          <Music size={18} strokeWidth={1.6} className="text-text-muted" aria-hidden />
           Músicas
         </Link>
       )}

@@ -225,7 +225,7 @@ export function SongDetail({ song, versions, canManage }: { song: Song; versions
         <header className="mb-6">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h1 className="text-3xl text-text">{song.title}</h1>
+              <h1 className="titulo-digitado text-text">{song.title}</h1>
               {song.artist && <p className="text-sm text-text-muted">{song.artist}</p>}
             </div>
             {canManage && (

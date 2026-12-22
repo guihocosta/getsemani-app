@@ -40,73 +40,81 @@ function contraste(a: string, b: string): number {
 
 describe("marca", () => {
   it.each([
-    ["bg", "#141518"],
-    ["surface", "#1c1e23"],
-    ["border", "#2b2e35"],
-    ["text", "#f4f6f9"],
+    ["bg", "#0d0d0d"],
+    ["surface", "#17181c"],
+    ["border", "#2a2d34"],
+    ["text", "#f3f8fe"],
     ["text-muted", "#8c929c"],
-    ["primary", "#308ef0"],
+    ["primary", "#0393fb"],
+    ["accent-soft", "#051338"],
     ["danger", "#e0605a"],
   ])("tokens escuro: %s", (nome, valor) => {
     expect(token(ESCURO, nome)).toBe(valor);
   });
 
   it.each([
-    ["bg", "#f4f6f9"],
+    ["bg", "#fafafa"],
     ["surface", "#ffffff"],
-    ["text", "#141518"],
-    ["primary", "#164f94"],
+    ["text", "#0d0d0d"],
+    ["text-muted", "#3a3e48"],
+    ["primary", "#1b22a7"],
+    ["danger", "#c62f2f"],
   ])("tokens claro: %s", (nome, valor) => {
     expect(token(CLARO, nome)).toBe(valor);
   });
 
   it("preenchimento usa brand nos dois temas", () => {
-    expect(token(CLARO, "brand")).toBe("#2a78cd");
-    expect(token(CLARO, "brand-hover")).toBe("#164f94");
+    expect(token(CLARO, "brand")).toBe("#4260e6");
+    expect(token(CLARO, "brand-hover")).toBe("#1b22a7");
     // Sem sobrescrever no escuro: o azul da marca e o mesmo nos dois temas.
     expect(token(ESCURO, "brand")).toBeUndefined();
     expect(token(ESCURO, "brand-hover")).toBeUndefined();
     const errados = FONTES.filter((f) => /bg-primary\s[^"`]*text-white|text-white[^"`]*\sbg-primary\b(?!\/)/.test(readFileSync(f, "utf8")));
     expect(errados).toEqual([]);
-    expect(readFileSync("src/ui/Button.tsx", "utf8")).toContain("bg-brand text-white shadow-premium hover:bg-brand-hover");
+    expect(readFileSync("src/ui/Button.tsx", "utf8")).toContain("bg-brand text-white hover:bg-brand-hover");
   });
 
-  it.each([
-    ["primary claro", CLARO, "primary", "surface"],
-    ["primary claro sobre fundo", CLARO, "primary", "bg"],
-    ["text-muted claro", CLARO, "text-muted", "surface"],
-    ["primary escuro", ESCURO, "primary", "surface"],
-    ["primary escuro sobre fundo", ESCURO, "primary", "bg"],
-    ["text-muted escuro", ESCURO, "text-muted", "surface"],
-  ])("contraste: %s", (_nome, tema, frente, fundo) => {
-    expect(contraste(token(tema, frente)!, token(tema, fundo)!)).toBeGreaterThanOrEqual(4.5);
+  const PARES = [
+    ["primary", "surface"],
+    ["primary", "bg"],
+    ["primary", "accent-soft"],
+    ["text-muted", "surface"],
+    ["text-muted", "surface-2"],
+    ["text-muted", "bg"],
+    ["danger", "surface"],
+    ["danger", "bg"],
+  ];
+  it.each(
+    PARES.flatMap(([frente, fundo]) => [
+      [frente, fundo, "claro", CLARO],
+      [frente, fundo, "escuro", ESCURO],
+    ]),
+  )("contraste: %s sobre %s no %s", (frente, fundo, _tema, bloco) => {
+    expect(contraste(token(bloco, frente)!, token(bloco, fundo)!)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("contraste: branco sobre brand", () => {
-    expect(contraste("#ffffff", token(CLARO, "brand")!)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it("contraste: branco sobre danger-fill", () => {
-    expect(contraste("#ffffff", token(CLARO, "danger-fill")!)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it.each([
-    ["claro", CLARO],
-    ["escuro", ESCURO],
-  ])("contraste: primary sobre accent-soft %s", (_nome, tema) => {
-    expect(contraste(token(tema, "primary")!, token(tema, "accent-soft")!)).toBeGreaterThanOrEqual(4.5);
+  it.each(["brand", "brand-hover", "danger-fill"])("contraste: branco sobre %s", (fundo) => {
+    expect(contraste("#ffffff", token(CLARO, fundo)!)).toBeGreaterThanOrEqual(4.5);
   });
 
   it("contraste: tint com texto azul usa accent-soft", () => {
     expect(FONTES.filter((f) => readFileSync(f, "utf8").includes("bg-primary/10"))).toEqual([]);
   });
 
-  it("contraste: danger claro segue como excecao conhecida", () => {
-    expect(contraste(token(CLARO, "danger")!, token(CLARO, "surface")!)).toBeLessThan(4.5);
-    expect(contraste(token(ESCURO, "danger")!, token(ESCURO, "surface")!)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it.each(["#4f46e5", "#6366f1", "#6d28d9", "#020617", "rgba(79,70,229", "indigo-"])("sem cor antiga: %s", (cor) => {
+  it.each([
+    "#2a78cd",
+    "#164f94",
+    "#308ef0",
+    "#141518",
+    "#f4f6f9",
+    "#4f46e5",
+    "#6366f1",
+    "#6d28d9",
+    "#020617",
+    "rgba(79,70,229",
+    "rgba(48,142,240",
+    "indigo-",
+  ])("sem cor antiga: %s", (cor) => {
     const achados = FONTES.filter((f) => readFileSync(f, "utf8").toLowerCase().includes(cor));
     expect(achados).toEqual([]);
   });
@@ -116,19 +124,28 @@ describe("marca", () => {
   });
 
   it("cor padrao de ministerio e so padrao", () => {
-    expect(readFileSync("app/(app)/admin/ministerios/CreateMinistryForm.tsx", "utf8")).toContain('defaultValue="#2a78cd"');
-    expect(readFileSync("app/(app)/admin/ministerios/EditMinistryForm.tsx", "utf8")).toContain('defaultValue={color ?? "#2a78cd"}');
-    expect(readFileSync("app/(app)/admin/ministerios/MinistryCard.tsx", "utf8")).toContain('m.color ?? "#2a78cd"');
+    expect(readFileSync("app/(app)/admin/ministerios/CreateMinistryForm.tsx", "utf8")).toContain('defaultValue="#4260e6"');
+    expect(readFileSync("app/(app)/admin/ministerios/EditMinistryForm.tsx", "utf8")).toContain('defaultValue={color ?? "#4260e6"}');
+    expect(readFileSync("app/(app)/admin/ministerios/MinistryCard.tsx", "utf8")).toContain('m.color ?? "#4260e6"');
   });
 
-  it("grafite fora do app", () => {
+  it("licenca da fonte", () => {
+    // AD-011: a licenca da Monument nao cobre entregar o arquivo ao navegador.
+    const arquivos = readdirSync("public", { recursive: true }).map(String);
+    expect(arquivos.filter((f) => /monument/i.test(f))).toEqual([]);
+    expect(readdirSync("public/fonts")).toEqual(expect.arrayContaining(["Archivo-Expanded.woff2", "Archivo-OFL.txt"]));
+    const licenca = readFileSync("public/fonts/Archivo-OFL.txt", "utf8");
+    expect(licenca).toContain("Archivo Project Authors");
+    expect(licenca).toContain("SIL OPEN FONT LICENSE Version 1.1");
+  });
+
+  it("preto fora do app", () => {
     const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8"));
-    expect(manifest.background_color).toBe("#141518");
-    expect(manifest.theme_color).toBe("#141518");
+    expect(manifest.background_color).toBe("#0d0d0d");
+    expect(manifest.theme_color).toBe("#0d0d0d");
 
     const offline = readFileSync("public/offline.html", "utf8");
-    expect(offline).toContain("background: #141518");
-    expect(offline).not.toMatch(/#f8fafc|#0f172a/);
+    expect(offline).toContain("background: #0d0d0d");
 
     const erro = readFileSync("app/global-error.tsx", "utf8");
     expect(erro).toContain('import "./globals.css"');
@@ -136,12 +153,14 @@ describe("marca", () => {
     expect(erro).toContain("bg-brand");
     expect(erro).not.toMatch(/slate-|bg-white/);
 
-    const layout = readFileSync("app/layout.tsx", "utf8");
-    expect(layout).toContain('dark ? "#141518" : "#f4f6f9"');
-    expect(layout).not.toMatch(/#f8fafc/);
+    for (const arquivo of ["app/layout.tsx", "src/ui/ThemeToggle.tsx"]) {
+      expect(readFileSync(arquivo, "utf8")).toContain('dark ? "#0d0d0d" : "#fafafa"');
+    }
+  });
 
-    // AD-011: licenca da Monument nao cobre entregar o arquivo ao navegador.
-    expect(readdirSync("public/fonts").filter((f) => /monument/i.test(f))).toEqual([]);
+  it("sem simbolo antigo", () => {
+    expect(readdirSync("public/logo").filter((f) => /simbolo/i.test(f))).toEqual([]);
+    expect(FONTES.filter((f) => /simbolo-(azul|branco)|<Simbolo/.test(readFileSync(f, "utf8")))).toEqual([]);
   });
 
   it.each([

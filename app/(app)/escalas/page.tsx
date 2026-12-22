@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { requireUser } from "@/modules/identity/services/authz";
 import { EmptyState } from "@/ui/EmptyState";
 import { dateKey } from "@/lib/time";
@@ -39,7 +38,7 @@ export default async function EscalasPage({
   if (viewMinistryIds.length === 0) {
     return (
       <div>
-        <h1 className="text-3xl text-text mb-6">Escalas</h1>
+        <h1 className="text-text mb-6">Escalas</h1>
         <EmptyState
           title="Você ainda não participa de nenhum ministério"
           subtitle="Peça acesso a um admin."
@@ -60,11 +59,6 @@ export default async function EscalasPage({
 
   return (
     <div>
-      <div className="flex justify-end mb-2">
-        <Link href="/escalas/panorama" className="min-h-11 inline-flex items-center text-sm text-primary font-medium">
-          Panorama
-        </Link>
-      </div>
       <EscalaCalendar
         year={year}
         month={month}

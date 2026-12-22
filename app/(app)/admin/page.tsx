@@ -73,7 +73,7 @@ export default async function AdminPage({
 
   return (
     <div>
-      <h1 className="text-3xl text-text mb-6">Gestão</h1>
+      <h1 className="text-text mb-6">Gestão</h1>
 
       <Card className="mb-8 divide-y divide-border">
         {user.isAdmin && (
@@ -118,14 +118,14 @@ export default async function AdminPage({
         <section>
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-sm text-text-muted">Vagas sem ninguém ({open.length})</h3>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               <Link
                 href={`/admin?vagasMes=${(() => {
                   const [py, pm] = shiftMonth(vagasYear, vagasMonth, -1);
                   return `${py}-${pad(pm)}`;
                 })()}`}
                 aria-label="Mês anterior"
-                className="text-text-muted hover:text-text"
+                className="flex h-11 w-11 items-center justify-center text-text-muted hover:text-text"
               >
                 <ChevronLeft size={16} />
               </Link>
@@ -136,7 +136,7 @@ export default async function AdminPage({
                   return `${ny}-${pad(nm)}`;
                 })()}`}
                 aria-label="Próximo mês"
-                className="text-text-muted hover:text-text"
+                className="flex h-11 w-11 items-center justify-center text-text-muted hover:text-text"
               >
                 <ChevronRight size={16} />
               </Link>
@@ -152,7 +152,7 @@ export default async function AdminPage({
                 <li key={s.slotId}>
                   <Card className="flex items-center justify-between py-3">
                     <div>
-                      <p className="eyebrow text-primary">{s.ministry}</p>
+                      <p className="eyebrow">{s.ministry}</p>
                       <p className="text-text">{s.role}</p>
                     </div>
                     <span className="text-sm text-text-muted">{fmtDateTime(s.date)}</span>
@@ -170,7 +170,7 @@ export default async function AdminPage({
               {load.slice(0, 5).map((p) => (
                 <li key={p.userId} className="flex justify-between text-sm">
                   <span className="text-text">{p.name}</span>
-                  <span className="font-title text-primary">{p.count}</span>
+                  <span className="font-title text-text">{p.count}</span>
                 </li>
               ))}
               {load.length === 0 && <li className="text-sm text-text-muted">Sem dados no período.</li>}
@@ -183,7 +183,7 @@ export default async function AdminPage({
           <Card className="mb-8">
             {presenca.taxa !== null && (
               <p className="text-sm text-text mb-2">
-                <span className="font-title text-primary">{presenca.taxa}%</span> de presença em {presenca.total}{" "}
+                <span className="font-title text-text">{presenca.taxa}%</span> de presença em {presenca.total}{" "}
                 {presenca.total === 1 ? "escalação" : "escalações"}
               </p>
             )}
@@ -209,7 +209,7 @@ export default async function AdminPage({
               {byMinistry.map((m) => (
                 <li key={m.ministryId} className="flex justify-between text-sm">
                   <span className="text-text">{m.name}</span>
-                  <span className={m.count === 0 ? "text-danger" : "text-primary"}>{m.count}</span>
+                  <span className={m.count === 0 ? "text-danger" : "text-text"}>{m.count}</span>
                 </li>
               ))}
             </ul>

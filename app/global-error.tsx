@@ -13,7 +13,7 @@ export default function GlobalError({
     <html lang="pt-BR" className="dark">
       <body>
         <div className="flex min-h-dvh flex-col items-center justify-center text-center py-16 px-6">
-          <div className="max-w-sm rounded-2xl border border-border bg-surface p-5 shadow">
+          <div className="max-w-sm rounded-card bg-surface p-5">
             <p className="mb-1 text-lg text-text">Algo deu errado</p>
             <p className="mb-4 text-sm text-text-muted">
               Não conseguimos carregar o app agora. Tente novamente.
@@ -23,7 +23,7 @@ export default function GlobalError({
             )}
             <button
               onClick={reset}
-              className="w-full rounded-xl bg-brand px-5 py-3 text-[15px] font-semibold text-white"
+              className="w-full min-h-11 rounded-full bg-brand px-5 py-3 text-[15px] font-bold text-white"
             >
               Tentar de novo
             </button>

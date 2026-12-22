@@ -1,13 +1,10 @@
 "use client";
 
 import { useState, useTransition, useEffect } from "react";
-import { Card } from "@/ui/Card";
 import { Button } from "@/ui/Button";
-import { Badge } from "@/ui/Badge";
 import { CheckCircle2 } from "lucide-react";
-import { fmtTime } from "@/lib/time";
 import { checkInAllocationAction } from "./respondAllocationActions";
-import { OccurrenceLinks } from "./OccurrenceLinks";
+import { EscalaCard } from "./EscalaCard";
 import type { UpcomingItem } from "@/modules/scheduling/services/getMySchedule";
 
 export function TodayCheckInCard({ items }: { items: UpcomingItem[] }) {
@@ -34,11 +31,11 @@ export function TodayCheckInCard({ items }: { items: UpcomingItem[] }) {
   }
 
   return (
-    <div data-testid="grupo-hoje" className="mb-8">
+    <div data-testid="grupo-hoje" className="mb-[26px]">
       <div className="flex items-center justify-between mb-3">
         <h2 className="eyebrow">Sua Escala Hoje</h2>
         {items.length > 1 && (
-          <span className="lg:hidden text-xs font-medium text-text-muted">
+          <span className="eyebrow lg:hidden pr-1 font-medium! tracking-normal!">
             {safeActive + 1} de {items.length}
           </span>
         )}
@@ -62,49 +59,23 @@ export function TodayCheckInCard({ items }: { items: UpcomingItem[] }) {
               }
             }
           }}>
-            <Card
-              data-testid="card-escala"
-              className="flex flex-col border-primary/20 border-l-4 bg-primary/5"
-              style={{ borderLeftColor: item.ministryColor }}
-            >
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="eyebrow text-primary">{item.ministry}</p>
-                  <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                    <p className="text-xl font-semibold text-text">{item.role}</p>
-                    {item.hasSwapOpen && (
-                      <Badge tone="info" className="text-[10px] normal-case! tracking-normal! px-1.5 py-0.5">
-                        troca pedida
-                      </Badge>
-                    )}
-                  </div>
-                  <p className="text-sm text-text-muted mt-1">Hoje</p>
+            <EscalaCard item={item} badges={item.hasSwapOpen ? ["troca pedida"] : []}>
+              {item.checkedInAt ? (
+                <div className="flex min-h-[50px] items-center justify-center gap-2 text-[15px] font-bold text-text">
+                  <CheckCircle2 size={20} className="text-primary" aria-hidden />
+                  <span>Check-in feito</span>
                 </div>
-                <p className="font-title text-4xl text-primary">{fmtTime(item.date)}</p>
-              </div>
-
-              <div className="mt-3">
-                <OccurrenceLinks occurrenceId={item.occurrenceId} repertoireEnabled={item.repertoireEnabled} />
-              </div>
-
-              <div className="mt-4 pt-4 border-t border-border/50">
-                {item.checkedInAt ? (
-                  <div className="flex items-center justify-center gap-2 py-2 text-primary font-semibold">
-                    <CheckCircle2 size={20} />
-                    <span>Check-in feito</span>
-                  </div>
-                ) : (
-                  <Button
-                    variant="primary"
-                    disabled={pending}
-                    onClick={() => checkIn(item.allocationId)}
-                    className="w-full py-2.5 text-base"
-                  >
-                    Fazer Check-in
-                  </Button>
-                )}
-              </div>
-            </Card>
+              ) : (
+                <Button
+                  variant="primary"
+                  disabled={pending}
+                  onClick={() => checkIn(item.allocationId)}
+                  className="w-full"
+                >
+                  Fazer Check-in
+                </Button>
+              )}
+            </EscalaCard>
           </div>
         ))}
       </div>

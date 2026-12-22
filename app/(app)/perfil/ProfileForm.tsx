@@ -29,7 +29,7 @@ export function ProfileForm({ name, phone, birthDate }: { name: string; phone: s
       <label className="flex flex-col gap-1">
         <span className="text-sm text-text-muted">Nome</span>
         <input
-          className="rounded-[12px] bg-surface-2/70 border border-border px-3 py-2 text-text"
+          className="field"
           value={nameValue}
           onChange={(e) => setNameValue(e.target.value)}
         />
@@ -37,7 +37,7 @@ export function ProfileForm({ name, phone, birthDate }: { name: string; phone: s
       <label className="flex flex-col gap-1">
         <span className="text-sm text-text-muted">Telefone (opcional)</span>
         <input
-          className="rounded-[12px] bg-surface-2/70 border border-border px-3 py-2 text-text"
+          className="field"
           value={phoneValue}
           onChange={(e) => setPhoneValue(e.target.value)}
         />
@@ -46,7 +46,7 @@ export function ProfileForm({ name, phone, birthDate }: { name: string; phone: s
         <span className="text-sm text-text-muted">Data de nascimento (opcional)</span>
         <input
           type="date"
-          className="rounded-[12px] bg-surface-2/70 border border-border px-3 py-2 text-text"
+          className="field"
           value={birthValue}
           onChange={(e) => setBirthValue(e.target.value)}
         />

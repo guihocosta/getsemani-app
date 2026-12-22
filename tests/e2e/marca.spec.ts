@@ -114,9 +114,10 @@ test.describe("tema escuro", () => {
     test("check-in com cor", async ({ page }) => {
       await page.goto("/");
       await page.getByRole("button", { name: "Fazer Check-in" }).click();
-      const feito = page.getByText("Check-in feito");
+      const feito = page.getByTestId("grupo-hoje").getByText("Check-in feito");
       await expect(feito).toBeVisible();
-      await expect(feito).toHaveCSS("color", "rgb(48, 142, 240)");
+      await expect(page.getByRole("button", { name: "Fazer Check-in" })).toHaveCount(0);
+      await expect(feito).toHaveCSS("color", "rgb(243, 248, 254)");
     });
   });
 });
@@ -128,7 +129,7 @@ test.describe("sem tema salvo", () => {
     await page.goto("/login");
     expect(await page.evaluate(() => localStorage.getItem("theme"))).toBeNull();
     expect(await htmlEscuro(page)).toBe(true);
-    expect(await themeColor(page)).toBe("#141518");
+    expect(await themeColor(page)).toBe("#0d0d0d");
   });
 });
 
@@ -164,7 +165,7 @@ test.describe("sem tema salvo, cedo", () => {
     await page.goto("/login");
     expect(await htmlEscuro(page)).toBe(true);
     await expect(page.locator('meta[name="theme-color"]')).toHaveCount(1);
-    expect(await themeColor(page)).toBe("#141518");
+    expect(await themeColor(page)).toBe("#0d0d0d");
   });
 });
 
@@ -174,7 +175,7 @@ test.describe("tema salvo", () => {
   test("claro salvo", async ({ page }) => {
     await page.goto("/login");
     expect(await htmlEscuro(page)).toBe(false);
-    expect(await themeColor(page)).toBe("#f4f6f9");
+    expect(await themeColor(page)).toBe("#fafafa");
   });
 });
 
@@ -187,17 +188,17 @@ test.describe("botao de tema", () => {
     await page.getByRole("button", { name: "Ativar tema claro" }).click();
     expect(await htmlEscuro(page)).toBe(false);
     expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light");
-    expect(await themeColor(page)).toBe("#f4f6f9");
+    expect(await themeColor(page)).toBe("#fafafa");
 
     await page.reload();
     expect(await htmlEscuro(page)).toBe(false);
     await page.getByRole("button", { name: "Ativar tema escuro" }).click();
     expect(await htmlEscuro(page)).toBe(true);
-    expect(await themeColor(page)).toBe("#141518");
+    expect(await themeColor(page)).toBe("#0d0d0d");
   });
 });
 
-async function simboloCorreto(imagem: Locator, arquivo: string) {
+async function marcaCorreta(imagem: Locator, arquivo: string) {
   await expect(imagem).toBeVisible();
   expect(await imagem.getAttribute("src")).toContain(arquivo);
   const dados = await imagem.evaluate((el: HTMLImageElement) => {
@@ -206,27 +207,27 @@ async function simboloCorreto(imagem: Locator, arquivo: string) {
     return { natural: el.naturalWidth, width, height, sombra: estilo.boxShadow, filtro: estilo.filter };
   });
   expect(dados.natural).toBeGreaterThan(0);
-  expect(dados.height).toBeGreaterThanOrEqual(24);
-  expect(dados.width / dados.height).toBeCloseTo(204 / 219, 1);
+  expect(dados.width).toBeGreaterThanOrEqual(100);
+  expect(dados.width / dados.height).toBeCloseTo(355 / 234, 1);
   expect(dados.sombra).toBe("none");
   expect(dados.filtro).toBe("none");
 }
 
-test.describe("simbolo no menu", () => {
+test.describe("marca no menu", () => {
   test.use({ storageState: "tests/e2e/.auth/lider.json", viewport: { width: 1280, height: 800 } });
 
   for (const [theme, arquivo] of [
-    ["light", "simbolo-azul"],
-    ["dark", "simbolo-branco"],
+    ["light", "get-azul"],
+    ["dark", "get-branco"],
   ] as const) {
     test.describe(theme, () => {
       test.use({ theme });
 
-      test(`simbolo no menu ${theme}`, async ({ page }) => {
+      test(`marca no menu: ${theme}`, async ({ page }) => {
         await page.goto("/");
         const menu = page.getByRole("navigation", { name: "Menu lateral" });
         await expect(menu.getByRole("img", { name: "Getsêmani" })).toBeVisible();
-        await simboloCorreto(menu.locator("img:visible"), arquivo);
+        await marcaCorreta(menu.locator("img:visible"), arquivo);
       });
     });
   }
@@ -282,49 +283,34 @@ for (const [theme, largura] of [
 test.describe("login", () => {
   test.use({ theme: "light", viewport: { width: 390, height: 844 } });
 
-  test("simbolo no login", async ({ page }) => {
+  test("marca no login", async ({ page }) => {
     await page.goto("/login");
-    await simboloCorreto(page.getByRole("img", { name: "Getsêmani" }), "simbolo-branco");
-    await expect(page.locator(".assinatura")).toHaveCSS("background-color", "rgb(20, 21, 24)");
+    await marcaCorreta(page.getByRole("img", { name: "Getsêmani" }), "get-branco");
+    await expect(page.locator(".assinatura")).toHaveCSS("background-color", "rgb(13, 13, 13)");
   });
 
-  test("brilho no login", async ({ page }) => {
-    await page.goto("/login");
-    const brilho = await page.locator(".assinatura").evaluate((el) => {
-      const estilo = getComputedStyle(el, "::before");
-      return {
-        altura: parseFloat(estilo.height) / el.clientHeight,
-        fundo: parseFloat(estilo.bottom),
-        imagem: estilo.backgroundImage,
-      };
-    });
-    expect(brilho.altura).toBeGreaterThanOrEqual(0.3);
-    expect(brilho.altura).toBeLessThanOrEqual(0.4);
-    expect(brilho.fundo).toBe(0);
-    expect(brilho.imagem).toContain("gradient");
-  });
-
-  test("brilho no login aparece na tela", async ({ page }) => {
+  test("luz no login aparece na tela", async ({ page }) => {
     await page.goto("/login");
     await page.waitForLoadState("networkidle");
-    const [topo, meio, rodape] = await pixels(page, [
-      [10, 10],
-      [10, 750],
-      [10, 843],
+    // Azul no canto de cima a direita; preto embaixo, onde ficam texto e botao.
+    const [canto, pe] = await pixels(page, [
+      [388, 2],
+      [2, 840],
     ]);
-    // Grafite em cima, azul crescendo ate o rodape.
-    expect(Math.abs(topo[2] - 24)).toBeLessThanOrEqual(8);
-    expect(meio[2]).toBeGreaterThan(topo[2] + 20);
-    expect(rodape[2]).toBeGreaterThan(meio[2]);
-    expect(rodape[2]).toBeGreaterThan(rodape[0] * 3);
+    expect(canto[2]).toBeGreaterThan(90);
+    expect(canto[2]).toBeGreaterThan(canto[0] * 2);
+    for (const v of pe) expect(Math.abs(v - 13)).toBeLessThanOrEqual(12);
   });
 
   test("grao no login aparece na tela", async ({ page }) => {
     await page.goto("/login");
     await page.waitForLoadState("networkidle");
-    // Numa linha so o degrade e constante: variacao ali e grao.
-    const linha = await pixels(page, Array.from({ length: 60 }, (_, i) => [i * 6, 800] as [number, number]));
-    expect(new Set(linha.map((p) => p.join())).size).toBeGreaterThan(3);
+    // O grao so aparece sobre a luz: com e sem ele, os mesmos pontos mudam.
+    const pontos = Array.from({ length: 60 }, (_, i) => [200 + i * 3, 30] as [number, number]);
+    const com = await pixels(page, pontos);
+    await page.addStyleTag({ content: ".assinatura::after { display: none !important; }" });
+    const sem = await pixels(page, pontos);
+    expect(com.filter((p, i) => p.join() !== sem[i].join()).length).toBeGreaterThan(20);
   });
 
   test("grao no login", async ({ page }) => {

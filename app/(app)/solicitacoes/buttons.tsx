@@ -43,7 +43,7 @@ export function ReviewButtons({ membershipId }: { membershipId: string }) {
           Recusar
         </Button>
       </div>
-      {msg && <span className="text-xs text-primary">{msg}</span>}
+      {msg && <span className="text-xs text-text">{msg}</span>}
     </div>
   );
 }

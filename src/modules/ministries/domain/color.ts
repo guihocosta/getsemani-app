@@ -1,5 +1,5 @@
 // Cor padrao dos formularios de ministerio (token `brand`).
-export const DEFAULT_MINISTRY_COLOR = "#2a78cd";
+export const DEFAULT_MINISTRY_COLOR = "#4260e6";
 
 const HEX6 = /^#[0-9a-fA-F]{6}$/;
 
