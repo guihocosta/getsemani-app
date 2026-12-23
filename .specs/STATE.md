@@ -108,6 +108,7 @@
 | AD-016 | No app, o uso vem antes do design system | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
 | AD-017 | Títulos e números em Archivo larga | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
 | AD-018 | Luz e padrão do g no login e no topo do Início | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
+| AD-020 | Marca menor no menu lateral | detalhe abaixo | active | 2026-12-22 |
 | AD-019 | O que o app já mostrava fica, mesmo fora do desenho | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
 
 ### AD-016 — No app, o uso vem antes do design system
@@ -137,6 +138,12 @@
 **Decisão**: as capturas de `visual-ds` deixaram de fora o grupo "Depois", a vaga de Vocal (dado de teste), o rodapé "Músicas" do card em Escalas, a frase no fim da Visão geral e o ponto de pendência em Gestão. Todos continuam no app.
 **Pergunta**: manter esses cinco itens?
 **Resposta do usuário**: "Manter tudo (Recomendado)"
+**Data**: 2026-12-22
+
+### AD-020 — Marca menor no menu lateral
+
+**Decisão**: a marca "get" do menu lateral tem 64 px de largura, abaixo dos 100 px que o DS pede para artes. No login continua com 112 px.
+**Pedido do usuário**: "diminuindo um pouco a logo na tela inicial (ficou gigante no computador)", por hierarquia visual.
 **Data**: 2026-12-22
 
 ## Handoff

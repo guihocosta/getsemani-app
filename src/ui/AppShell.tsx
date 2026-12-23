@@ -37,8 +37,8 @@ export function AppShell({
         aria-label="Menu lateral"
         className="hidden lg:flex fixed inset-y-0 left-0 z-20 w-60 flex-col gap-1 overflow-y-auto border-r border-border bg-surface px-3 py-6"
       >
-        <div className="px-3 mb-4">
-          <Marca alt="Getsêmani" className="w-28" />
+        <div className="mb-5 h-[42px] shrink-0 px-3">
+          <Marca alt="Getsêmani" className="w-16" />
         </div>
         {items.map(({ href, label, Icon }) => {
           const active = href === activeItem;

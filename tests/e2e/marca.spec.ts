@@ -198,7 +198,7 @@ test.describe("botao de tema", () => {
   });
 });
 
-async function marcaCorreta(imagem: Locator, arquivo: string) {
+async function marcaCorreta(imagem: Locator, arquivo: string, largura: number) {
   await expect(imagem).toBeVisible();
   expect(await imagem.getAttribute("src")).toContain(arquivo);
   const dados = await imagem.evaluate((el: HTMLImageElement) => {
@@ -207,7 +207,7 @@ async function marcaCorreta(imagem: Locator, arquivo: string) {
     return { natural: el.naturalWidth, width, height, sombra: estilo.boxShadow, filtro: estilo.filter };
   });
   expect(dados.natural).toBeGreaterThan(0);
-  expect(dados.width).toBeGreaterThanOrEqual(100);
+  expect(dados.width).toBe(largura);
   expect(dados.width / dados.height).toBeCloseTo(355 / 234, 1);
   expect(dados.sombra).toBe("none");
   expect(dados.filtro).toBe("none");
@@ -227,7 +227,7 @@ test.describe("marca no menu", () => {
         await page.goto("/");
         const menu = page.getByRole("navigation", { name: "Menu lateral" });
         await expect(menu.getByRole("img", { name: "Getsêmani" })).toBeVisible();
-        await marcaCorreta(menu.locator("img:visible"), arquivo);
+        await marcaCorreta(menu.locator("img:visible"), arquivo, 64);
       });
     });
   }
@@ -285,7 +285,7 @@ test.describe("login", () => {
 
   test("marca no login", async ({ page }) => {
     await page.goto("/login");
-    await marcaCorreta(page.getByRole("img", { name: "Getsêmani" }), "get-branco");
+    await marcaCorreta(page.getByRole("img", { name: "Getsêmani" }), "get-branco", 112);
     await expect(page.locator(".assinatura")).toHaveCSS("background-color", "rgb(13, 13, 13)");
   });
 

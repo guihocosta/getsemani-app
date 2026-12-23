@@ -119,7 +119,7 @@ O dia é o que mais aparece; "Confirmar" é o único botão cheio.
 25. WHEN alguém sem sessão abre `/login` a 390 px THEN o app SHALL mostrar a tela em `.specs/features/visual-ds/captures/login.png`, em qualquer tema salvo
 26. IF o login volta com erro THEN a mensagem e o código SHALL aparecer acima do botão, legíveis sobre o fundo
 27. A luz azul e o padrão do g SHALL aparecer só em `/login` e no topo do Início, sem passar atrás do texto dos cards e sem bloquear toque
-28. WHILE o menu lateral está visível THEN ele SHALL mostrar a marca "get" com pelo menos 100 px de largura: azul no tema claro, branca no escuro
+28. WHILE o menu lateral está visível THEN ele SHALL mostrar a marca "get" com 64 px de largura (AD-020): azul no tema claro, branca no escuro
 29. O ícone do app instalado (192, 512 e Apple) SHALL ser o ícone congregação branco sobre o degradê de `#1339f9` a `#0393fb`
 30. O manifest, a página offline, a tela de erro global e o `theme-color` SHALL usar `#0d0d0d` no escuro, e o `theme-color` claro SHALL ser `#fafafa`
 31. Nenhuma tela SHALL usar o símbolo antigo, e os dois arquivos dele SHALL sair de `public/logo`
