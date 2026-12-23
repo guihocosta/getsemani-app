@@ -125,7 +125,7 @@ Proof: `npx playwright test tests/e2e/visual.spec.ts -g "login"`
 **C36** - A luz aparece só em `/login` e em `/`, não recebe toque, e o card do Início tem fundo opaco por cima dela (AC 27)
 Proof: `npx playwright test tests/e2e/visual.spec.ts -g "luz so no login e no inicio"`
 
-**C37** - O menu lateral mostra a marca "get" com 100 px ou mais, sem deformar: azul no claro, branca no escuro (AC 28)
+**C37** - O menu lateral mostra a marca "get" com 64 px, sem deformar: azul no claro, branca no escuro (AC 28)
 Proof: `npx playwright test tests/e2e/marca.spec.ts -g "marca no menu"`
 
 **C38** - Os ícones de 192, 512 e 180 px têm branco no centro sobre degradê de `#1339f9` a `#0393fb` (AC 29)
