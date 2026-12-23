@@ -28,7 +28,7 @@ export default async function EditarEscalaPage({ params }: { params: Promise<{ i
 
   return (
     <div>
-      <h1 className="text-3xl text-text mb-6">Editar escala</h1>
+      <h1 className="text-text mb-6">Editar escala</h1>
       <ScheduleForm
         ministries={led}
         editing={{

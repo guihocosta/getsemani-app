@@ -22,7 +22,7 @@ export default async function AvisosPage() {
 
   return (
     <div>
-      <h1 className="text-3xl text-text mb-6">Avisos</h1>
+      <h1 className="text-text mb-6">Avisos</h1>
       <AnnouncementBoard
         announcements={announcements.map((a) => ({
           id: a.id,

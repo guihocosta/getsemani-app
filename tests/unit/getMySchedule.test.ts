@@ -47,6 +47,32 @@ describe("getMySchedule", () => {
   });
 });
 
+describe("getMySchedule: ordem", () => {
+  it("por data e, na mesma data, por nome da funcao", async () => {
+    const alloc = (role: string, date: string) => ({
+      id: role,
+      status: "CONFIRMED",
+      checkedInAt: null,
+      swapRequest: null,
+      slot: {
+        occurrenceId: "o1",
+        role: { name: role },
+        occurrence: { date: new Date(date), schedule: { ministry: { name: "Louvor", repertoireEnabled: true } } },
+      },
+    });
+    vi.mocked(prisma.allocation.findMany).mockResolvedValue([
+      alloc("Vocal", "2026-10-15T21:00:00Z"),
+      alloc("Órgão", "2026-10-15T21:00:00Z"),
+      alloc("Bateria", "2026-10-15T21:00:00Z"),
+      alloc("Violão", "2026-10-11T21:00:00Z"),
+    ] as never);
+
+    const itens = await getMySchedule("u1", new Date("2026-10-02T03:00:00Z"));
+
+    expect(itens.map((i) => i.role)).toEqual(["Violão", "Bateria", "Órgão", "Vocal"]);
+  });
+});
+
 describe("getMySchedule: cor", () => {
   it("cor do ministerio: valida passa, nula vira a cor da marca", async () => {
     const alloc = (id: string, color: string | null) => ({
@@ -67,7 +93,7 @@ describe("getMySchedule: cor", () => {
 
     const items = await getMySchedule("u1", new Date("2026-10-02T03:00:00Z"));
 
-    expect(items.map((i) => i.ministryColor)).toEqual(["#e0605a", "#2a78cd"]);
+    expect(items.map((i) => i.ministryColor)).toEqual(["#e0605a", "#4260e6"]);
   });
 });
 

@@ -1,0 +1,23 @@
+[
+  {
+    "file": "app/(app)/PendingConfirmationsCard.tsx",
+    "old": "    if (ok) {",
+    "new": "    if (ok !== undefined) {",
+    "proof": "npx playwright test tests/e2e/visual.spec.ts -g \"recusar pede confirmacao\"",
+    "label": "C20: cancelar o dialogo tambem recusa a escala"
+  },
+  {
+    "file": "app/(app)/escalas/OccurrenceRow.tsx",
+    "old": "buildWhatsAppText(props.title,",
+    "new": "buildWhatsAppText(props.name,",
+    "proof": "npx playwright test tests/e2e/visual.spec.ts -g \"copiar para whatsapp\"",
+    "label": "C29: texto do WhatsApp sem o ministerio"
+  },
+  {
+    "file": "app/(app)/EscalaCard.tsx",
+    "old": "min-w-0 flex-1 wrap-anywhere",
+    "new": "min-w-0 flex-1",
+    "proof": "npx playwright test tests/e2e/visual.spec.ts -g \"nome longo no card\"",
+    "label": "C26: card deixa de quebrar palavra longa"
+  }
+]

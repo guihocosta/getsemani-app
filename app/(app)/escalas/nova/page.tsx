@@ -18,7 +18,7 @@ export default async function NovaEscalaPage() {
 
   return (
     <div>
-      <h1 className="text-3xl text-text mb-6">Nova escala</h1>
+      <h1 className="text-text mb-6">Nova escala</h1>
       <ScheduleForm ministries={led} />
     </div>
   );

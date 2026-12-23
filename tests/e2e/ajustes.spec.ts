@@ -12,12 +12,8 @@ async function topo(page: Page, texto: string) {
   return box.y;
 }
 
-async function bordaEsquerda(el: Locator) {
-  return el.evaluate((e) => {
-    const s = getComputedStyle(e);
-    return { cor: s.borderLeftColor, largura: s.borderLeftWidth };
-  });
-}
+const corDoMarcador = (el: Locator) =>
+  el.getByTestId("cor-ministerio").evaluate((e) => getComputedStyle(e).backgroundColor);
 
 test.describe("uma escala por grupo", () => {
   test.use({ storageState: "tests/e2e/.auth/umCard.json", viewport: { width: 390, height: 844 } });
@@ -46,7 +42,8 @@ test.describe("uma escala por grupo", () => {
       const href = await link.getAttribute("href");
       expect(href).toMatch(new RegExp(`^/escalas/data/${UUID}$`));
       await link.click();
-      await expect(page).toHaveURL(href!);
+      // Primeira visita compila a rota no dev server.
+      await expect(page).toHaveURL(href!, { timeout: 20_000 });
       await expect(page.getByTestId("data-escala")).toHaveText(data);
       await expect(page.getByText("Intercessão", { exact: true })).toBeVisible();
     }
@@ -56,7 +53,7 @@ test.describe("uma escala por grupo", () => {
     await page.goto("/");
     await expect(cards(page)).toHaveCount(4);
     for (const card of await cards(page).all()) {
-      expect(await bordaEsquerda(card)).toEqual({ cor: "rgb(224, 96, 90)", largura: "4px" });
+      expect(await corDoMarcador(card)).toBe("rgb(224, 96, 90)");
     }
   });
 
@@ -65,11 +62,12 @@ test.describe("uma escala por grupo", () => {
     const datas = page.getByTestId("cartao-data");
     await expect(datas.first()).toBeVisible();
     for (const card of await datas.all()) {
-      expect(await bordaEsquerda(card)).toEqual({ cor: "rgb(224, 96, 90)", largura: "4px" });
+      expect(await corDoMarcador(card)).toBe("rgb(224, 96, 90)");
     }
 
     await page.goto("/");
     await verEscala(cards(page).nth(1)).click();
+    await expect(page.getByTestId("data-escala")).toBeVisible();
     const marcador = page.getByTestId("cor-ministerio");
     await expect(marcador).toBeVisible();
     expect(await marcador.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(224, 96, 90)");
@@ -129,7 +127,8 @@ test.describe("lider", () => {
     const href = await link.getAttribute("href");
     expect(href).toMatch(new RegExp(`^/repertorio/escala/${UUID}$`));
     await link.click();
-    await expect(page).toHaveURL(href!);
+    // Primeira visita compila a rota no dev server.
+    await expect(page).toHaveURL(href!, { timeout: 30_000 });
     await expect(page.getByRole("heading", { name: "Músicas" })).toBeVisible();
   });
 

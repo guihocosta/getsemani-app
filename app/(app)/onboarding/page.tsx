@@ -20,7 +20,7 @@ export default async function OnboardingPage() {
     <div>
       <header className="mb-6">
         <p className="text-sm text-text-muted">Bem-vindo(a),</p>
-        <h1 className="text-3xl text-text">{user.name.split(" ")[0]}</h1>
+        <h1 className="text-text">{user.name.split(" ")[0]}</h1>
         <p className="text-sm text-text-muted mt-1">
           Escolha os ministérios que você quer participar.{" "}
           <Link href="/perfil" className="text-primary underline underline-offset-2">

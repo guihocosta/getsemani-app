@@ -33,14 +33,14 @@ export function VersionMeta({ version }: { version: VersionData }) {
     <div className="mt-1">
       {facts.length > 0 && <p className="text-xs text-text-muted">{facts.join(" · ")}</p>}
       {links.length > 0 && (
-        <div className="flex flex-wrap gap-3 mt-1.5">
+        <div className="flex flex-wrap gap-x-4">
           {links.map(([field, label]) => (
             <a
               key={field}
               href={version[field]!}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-semibold text-primary underline underline-offset-2"
+              className="inline-flex min-h-11 items-center text-xs font-semibold text-primary underline underline-offset-2"
             >
               {label}
             </a>

@@ -64,10 +64,10 @@ export function RoleRow({ roleId, name, active }: { roleId: string; name: string
             if (e.key === "Escape") setEditing(false);
           }}
         />
-        <button onClick={saveRename} disabled={pending} className="text-primary shrink-0" aria-label="Salvar">
+        <button onClick={saveRename} disabled={pending} className="flex w-11 items-center justify-center text-primary shrink-0" aria-label="Salvar">
           <Check size={16} strokeWidth={2} />
         </button>
-        <button onClick={() => setEditing(false)} className="text-text-muted shrink-0" aria-label="Cancelar">
+        <button onClick={() => setEditing(false)} className="flex w-11 items-center justify-center text-text-muted shrink-0" aria-label="Cancelar">
           <X size={16} strokeWidth={2} />
         </button>
       </li>
@@ -86,11 +86,11 @@ export function RoleRow({ roleId, name, active }: { roleId: string; name: string
         )}
         {error && <span className="text-xs text-danger">{error}</span>}
       </span>
-      <div className="flex items-center gap-3 shrink-0">
+      <div className="flex items-center shrink-0">
         <button
           onClick={() => setEditing(true)}
           disabled={pending}
-          className="text-text-muted hover:text-text disabled:opacity-40"
+          className="flex w-11 items-center justify-center text-text-muted hover:text-text disabled:opacity-40"
           aria-label="Renomear"
         >
           <Pencil size={14} strokeWidth={1.8} />
@@ -108,7 +108,7 @@ export function RoleRow({ roleId, name, active }: { roleId: string; name: string
             <button
               onClick={() => start(() => setRoleActiveAction(roleId, true))}
               disabled={pending}
-              className="text-text-muted hover:text-primary disabled:opacity-40"
+              className="flex w-11 items-center justify-center text-text-muted hover:text-primary disabled:opacity-40"
               aria-label="Reativar"
             >
               <RotateCcw size={14} strokeWidth={1.8} />
@@ -116,7 +116,7 @@ export function RoleRow({ roleId, name, active }: { roleId: string; name: string
             <button
               onClick={handleDelete}
               disabled={pending}
-              className="text-danger disabled:opacity-40"
+              className="flex w-11 items-center justify-center text-danger disabled:opacity-40"
               aria-label="Excluir de vez"
             >
               <Trash2 size={14} strokeWidth={1.8} />

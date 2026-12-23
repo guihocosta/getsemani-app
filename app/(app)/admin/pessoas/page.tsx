@@ -17,7 +17,7 @@ export default async function PessoasAdminPage() {
 
   return (
     <div>
-      <h1 className="text-3xl text-text mb-6">Pessoas</h1>
+      <h1 className="text-text mb-6">Pessoas</h1>
 
       {users.length === 0 ? (
         <EmptyState title="Nenhuma pessoa cadastrada" />

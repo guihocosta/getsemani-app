@@ -5,8 +5,8 @@ import { cn } from "./cn";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 const styles: Record<Variant, string> = {
-  primary: "bg-brand text-white shadow-premium hover:bg-brand-hover",
-  secondary: "bg-surface-2 text-text border border-border hover:bg-border/70",
+  primary: "bg-brand text-white hover:bg-brand-hover",
+  secondary: "bg-transparent text-text border border-border hover:bg-surface-2",
   ghost: "bg-transparent text-text-muted hover:text-text hover:bg-surface-2",
   danger: "bg-transparent text-danger hover:bg-danger/10",
 };
@@ -14,10 +14,9 @@ const styles: Record<Variant, string> = {
 // Mesmo visual do Button, para <a> que leva para fora do app.
 export function buttonClass(variant: Variant = "primary", className?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold",
+    "inline-flex items-center justify-center gap-2 min-h-11 rounded-full px-5 py-3 text-[15px] leading-[26px] font-bold",
     "transition-[color,background-color,scale] duration-150 hover:scale-[1.01] active:scale-[0.98]",
     "disabled:opacity-40 disabled:pointer-events-none",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
     styles[variant] ?? styles.primary,
     className,
   );

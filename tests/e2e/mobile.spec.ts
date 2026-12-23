@@ -29,6 +29,13 @@ for (const largura of [390, 768]) {
         test(`celular igual ao commit base: ${nome} ${largura} ${theme}`, async ({ page }) => {
           await page.goto(rota);
           await page.waitForLoadState("networkidle");
+          // Sem isto a foto pode pegar o fade de entrada com a tela ainda vazia.
+          await page.waitForFunction(() => {
+            let el: Element | null = document.querySelector("main h1");
+            if (!el) return false;
+            for (; el; el = el.parentElement) if (getComputedStyle(el).opacity !== "1") return false;
+            return true;
+          });
           await expect(page).toHaveScreenshot(`${nome}-${largura}-${theme}.png`, {
             fullPage: true,
             animations: "disabled",

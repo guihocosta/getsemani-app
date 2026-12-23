@@ -10,6 +10,7 @@ export const PERSONAS = {
   liderSemPendencia: "lider2@e2e.local",
   umCard: "umcard@e2e.local",
   varios: "varios@e2e.local",
+  admin: "admin@e2e.local",
 } as const;
 export type Persona = keyof typeof PERSONAS;
 
@@ -60,6 +61,7 @@ export async function seed(stack: Stack) {
       { id: ids.liderSemPendencia, name: "Lena Lider", email: PERSONAS.liderSemPendencia },
       { id: ids.umCard, name: "Uma Unica", email: PERSONAS.umCard },
       { id: ids.varios, name: "Vito Varios", email: PERSONAS.varios },
+      { id: ids.admin, name: "Adma Admin", email: PERSONAS.admin, isAdmin: true },
     ],
   });
   const pessoas = await Promise.all(

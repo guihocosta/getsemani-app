@@ -73,7 +73,7 @@ export function AllocatePicker(props: {
   );
 
   const list = (
-    <div className="absolute z-30 mt-1 w-full max-h-56 overflow-y-auto rounded-xl bg-surface ring-1 ring-border shadow-lg">
+    <div className="absolute z-30 mt-1 w-full max-h-56 overflow-y-auto rounded-xl bg-surface ring-1 ring-border shadow-lg [&_:focus-visible]:-outline-offset-2 [&_:focus-visible]:rounded-xl">
       {props.loading && <p className="px-3 py-2 text-xs text-text-muted">Carregando…</p>}
       {props.failed && (
         <div className="px-3 py-2 text-xs text-text-muted">

@@ -94,7 +94,7 @@ export function CalendarSection({ token }: { token: string }) {
             readOnly
             value={links.https}
             onFocus={(e) => e.currentTarget.select()}
-            className="w-full rounded-xl border border-border bg-surface-2 px-3 py-2 text-sm text-text"
+            className="field"
           />
         </label>
       )}

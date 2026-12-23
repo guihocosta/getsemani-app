@@ -20,7 +20,7 @@ export default async function ConvidadosAdminPage() {
 
   return (
     <div>
-      <h1 className="text-3xl text-text mb-6">Pessoas sem conta</h1>
+      <h1 className="text-text mb-6">Pessoas sem conta</h1>
 
       {guests.length === 0 ? (
         <EmptyState

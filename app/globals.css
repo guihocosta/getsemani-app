@@ -3,35 +3,34 @@
 /* dark: segue a classe .dark (ThemeToggle), nao o tema do sistema */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ===== Identidade Visual Getsêmani — ver Manual de Marca ===== */
+/* ===== Identidade visual da Getsêmani — ver o design system da igreja ===== */
 @theme {
   /* superfícies (claro) */
-  --color-bg: #f4f6f9; /* branco da marca */
+  --color-bg: #fafafa;
   --color-surface: #ffffff; /* cartão base */
-  --color-surface-2: #f1f5f9; /* slate-100 — elevação / chips */
+  --color-surface-2: #f1f3f6; /* campos e elevação */
 
-  /* azul para texto, ícone e tints; cada tema usa o tom com contraste */
-  --color-primary: #164f94; /* azul profundo */
+  /* azul só do que é clicável ou está ativo; cada tema usa o tom com contraste */
+  --color-primary: #1b22a7;
 
   /* azul de preenchimento sólido com texto branco, igual nos dois temas */
-  --color-brand: #2a78cd; /* azul Getsêmani */
-  --color-brand-hover: #164f94; /* azul profundo */
+  --color-brand: #4260e6;
+  --color-brand-hover: #1b22a7;
 
   /* texto */
-  --color-text: #141518; /* grafite */
-  --color-text-muted: #475569; /* slate-600 */
+  --color-text: #0d0d0d;
+  --color-text-muted: #3a3e48;
 
   /* semânticos */
-  --color-danger: #ef4444; /* red-500 */
+  --color-danger: #c62f2f;
   --color-danger-fill: #c62f2f; /* fundo sólido com texto branco, nos dois temas */
-  --color-border: #e2e8f0; /* slate-200 */
-  --color-accent-soft: #e8f1fb; /* tint p/ badges, ícone-círculo */
+  --color-border: #e1e4e9;
+  --color-accent-soft: #e9ecfc; /* tint p/ badges, ícone-círculo */
 
-  --font-title: "Gotham", system-ui, -apple-system, "SF Pro Display", sans-serif;
+  --font-title: "Archivo", "Gotham", system-ui, sans-serif;
   --font-body: "Gotham", system-ui, -apple-system, "SF Pro Text", sans-serif;
 
   --radius-card: 20px;
-  --radius-btn: 14px;
 }
 
 :root {
@@ -41,18 +40,18 @@
 /* ===== Tema escuro (classe .dark no <html>, alternada por ThemeToggle) ===== */
 /* Depois de :root: mesma especificidade, senão color-scheme fica light. */
 .dark {
-  --color-bg: #141518; /* grafite */
-  --color-surface: #1c1e23;
-  --color-surface-2: #24262c;
+  --color-bg: #0d0d0d;
+  --color-surface: #17181c;
+  --color-surface-2: #212329;
 
-  --color-primary: #308ef0; /* azul luz */
+  --color-primary: #0393fb;
 
-  --color-text: #f4f6f9; /* branco da marca */
-  --color-text-muted: #8c929c; /* névoa */
+  --color-text: #f3f8fe;
+  --color-text-muted: #8c929c;
 
   --color-danger: #e0605a;
-  --color-border: #2b2e35;
-  --color-accent-soft: #16263a;
+  --color-border: #2a2d34;
+  --color-accent-soft: #051338;
 
   color-scheme: dark;
 }
@@ -83,6 +82,15 @@
   font-display: swap;
 }
 
+/* Títulos e números (AD-017). Licença OFL ao lado do arquivo. */
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/Archivo-Expanded.woff2") format("woff2");
+  font-weight: 600 800;
+  font-stretch: 125%;
+  font-display: swap;
+}
+
 html,
 body {
   background: var(--color-bg);
@@ -92,39 +100,117 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-title);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+@layer base {
+  /* Alvo de toque: nenhum botão abaixo de 44 px, mesmo o que é só texto ou ícone. */
+  button,
+  summary {
+    min-height: 2.75rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }
 
-/* rótulo pequeno uppercase (eyebrow de seção) */
+h1,
+.font-title {
+  font-family: var(--font-title);
+  font-weight: 750;
+  font-stretch: 125%;
+  letter-spacing: 0.02em;
+}
+
+/* 28 px a partir de 390; a 320 px, "Aniversariantes" ainda cabe em uma linha. */
+h1 {
+  font-size: clamp(1.25rem, 11.5vw - 1.05rem, 1.75rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+/* Título que alguém digitou (música, escala): do jeito que foi escrito. */
+h1.titulo-digitado {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-stretch: normal;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+h2,
+h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+/* rótulo pequeno uppercase */
 .eyebrow {
   font-family: var(--font-body);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   font-size: 0.6875rem;
+  line-height: 1.2;
   font-weight: 700;
   color: var(--color-text-muted);
 }
+h2.eyebrow {
+  padding-inline: 0.25rem;
+  color: var(--color-text);
+}
 
-/* Assinatura da marca (AD-012): brilho no pé e grão, só no login. */
+/* Luz e padrão do g (AD-018). O contraste do texto não depende dela. */
+.luz {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 190px;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 50%, transparent);
+}
+.luz::before,
+.luz::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.luz::before {
+  background: url("/logo/padrao-g.svg") top right / 360px auto no-repeat;
+  opacity: 0.16;
+  mask-image: linear-gradient(225deg, #000 0, rgba(0, 0, 0, 0.44) 80px, transparent 160px);
+}
+.luz::after {
+  background: radial-gradient(
+    420px 330px at 102% -4%,
+    rgba(66, 96, 230, 0.5),
+    rgba(50, 78, 235, 0.2) 45%,
+    transparent
+  );
+  opacity: 0.35;
+}
+.dark .luz::before {
+  opacity: 0.95;
+}
+.dark .luz::after {
+  opacity: 1;
+  mix-blend-mode: screen;
+}
+.luz-cheia {
+  height: 100%;
+  mask-image: none;
+}
+.luz-cheia::before {
+  background-size: 560px auto;
+  mask-image: linear-gradient(225deg, #000 0, rgba(0, 0, 0, 0.5) 240px, transparent 440px);
+}
+
+/* Assinatura da marca: fundo da luz e grão, só no login. */
 .assinatura {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background: var(--color-bg);
-}
-.assinatura::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 35%;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(to top, #164f94, transparent);
 }
 .assinatura::after {
   content: "";
@@ -137,39 +223,35 @@ h3 {
   mix-blend-mode: overlay;
 }
 
-/* utilitários no espírito "glass" / "shadow-premium" do SERVIR */
-@utility glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-}
-@utility shadow-premium {
-  box-shadow:
-    0 10px 25px -5px rgba(15, 23, 42, 0.06),
-    0 8px 10px -6px rgba(15, 23, 42, 0.05);
-}
-
 /* input/select/textarea unificados */
 .field {
   width: 100%;
+  min-height: 2.75rem;
   min-width: 0;
   max-width: 100%;
   border-radius: 14px;
   background: var(--color-surface-2);
-  border: 2px solid var(--color-border);
+  border: 1px solid var(--color-border);
   padding: 0.75rem 1rem;
   font-size: 15px;
   color: var(--color-text);
   outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  transition: border-color 0.15s, background 0.15s;
 }
 .field::placeholder {
   color: var(--color-text-muted);
 }
-.field:focus {
+/* focus-within: no campo de data, o botao do calendario recebe o foco por dentro. */
+.field:focus,
+.field:focus-within {
   border-color: var(--color-primary);
-  background: var(--color-surface);
-  box-shadow: 0 0 0 3px var(--color-accent-soft);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+}
+input.field[type="color"] {
+  flex: none;
+  width: 4rem;
+  padding: 0.25rem;
 }
 /* date/time nativos do iOS ignoram min-width sem isso, estourando em layouts flex */
 input.field[type="date"],
@@ -183,6 +265,6 @@ input.field[type="time"] {
 }
 
 ::selection {
-  background: var(--color-primary);
+  background: var(--color-brand);
   color: #fff;
 }

@@ -82,7 +82,7 @@ export function GuestRow({ guest }: { guest: GroupedGuestItem }) {
       </ul>
 
       {linkedCount !== null ? (
-        <p className="text-sm text-primary">
+        <p className="text-sm text-text">
           {linkedCount} {linkedCount === 1 ? "escalação vinculada" : "escalações vinculadas"} com sucesso!
         </p>
       ) : open ? (
@@ -120,7 +120,7 @@ export function GuestRow({ guest }: { guest: GroupedGuestItem }) {
       )}
 
       {note && (
-        <p className="text-xs text-primary mt-1">
+        <p className="text-xs text-text mt-1">
           {note}
           {retryUserId && (
             <button className="underline underline-offset-2 ml-1" onClick={() => link(retryUserId, true)}>

@@ -69,6 +69,7 @@
 
 ### AD-011 — App usa só Gotham até existir licença web da Monument Extended
 
+**Status**: Títulos: substituído pelo AD-017. A proibição da Monument continua.
 **Data**: 2026-10-30
 **Contexto**: o arquivo disponível é "Free for Personal Use" e a licença proíbe redistribuir; o app web entregaria a fonte a todo visitante. Opção escolhida: "Só Gotham por ora".
 **Decisão**: nenhum arquivo de Monument em `public/`; títulos seguem em Gotham, caixa normal.
@@ -76,6 +77,7 @@
 
 ### AD-012 — Grão e brilho no pé só no login
 
+**Status**: Substituído pelo AD-018.
 **Data**: 2026-10-30
 **Contexto**: opção aprovada "Login com assinatura": "Só no login: grão nas telas de uso pesa e atrapalha a leitura."
 **Decisão**: a textura da marca fica em `/login`. Telas de uso não recebem grão nem brilho.
@@ -101,9 +103,45 @@
 **Decisão**: `src/lib/prismaOmit.ts` lista os campos secretos e `src/lib/prisma.ts` os passa em `omit`. Só o serviço dono do segredo lê o campo, com `select` explícito (`identity/services/calendarLink.ts`). Segredo novo entra na mesma lista.
 **Consequência**: usuário da sessão é `SessionUser`, sem o segredo; `new PrismaClient()` fora de `src/lib/prisma.ts` não herda a omissão.
 
+| ID | Decisão | Motivo | Status | Data |
+| --- | --- | --- | --- | --- |
+| AD-016 | No app, o uso vem antes do design system | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
+| AD-017 | Títulos e números em Archivo larga | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
+| AD-018 | Luz e padrão do g no login e no topo do Início | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
+| AD-019 | O que o app já mostrava fica, mesmo fora do desenho | detalhe abaixo, com pergunta e resposta | active | 2026-12-22 |
+
+### AD-016 — No app, o uso vem antes do design system
+
+**Data**: 2026-12-22
+**Contexto**: o design system da igreja foi feito para cartaz, story e telão. Pergunta: "Qual direção para o app?", entre copiar a linguagem do DS e trocar só as cores. Resposta: "precisamos avaliar caso a caso... UI/UX vem na frente de design apenas, então não podemos seguir fielmente o DS quando isso impactar o uso do sistema (gosto dos cards, por exemplo)".
+**Decisão**: paleta, letra, marca e luz vêm do DS. Onde ele atrapalha o uso, o app se afasta: mantém os cards; escreve a hora como `18:30` (opção "18:30 em tudo"); usa azul-céu em texto clicável (opção "Azul-céu nos clicáveis").
+**Consequência**: tela nova parte das peças de `src/ui`, não dos formatos do DS.
+
+### AD-017 — Títulos e números em Archivo larga
+
+**Data**: 2026-12-22
+**Contexto**: o DS pede Monument Extended, que só existe com licença pessoal. Pergunta: "Qual fonte usar nos títulos e nas horas?". Opção escolhida: "Archivo larga", a reserva que o próprio DS usa.
+**Decisão**: substitui a parte do AD-011 que deixava os títulos em Gotham. Continua proibido pôr arquivo da Monument em `public/`. O texto segue em Gotham.
+**Consequência**: com a licença web da Monument, a troca é um `@font-face` e `--font-title`.
+
+### AD-018 — Luz e padrão do g no login e no topo do Início
+
+**Data**: 2026-12-22
+**Contexto**: pergunta: "Onde entram a luz azul e o padrão do g?". Opção escolhida: "Login e topo do Início".
+**Decisão**: substitui o AD-012. As outras telas ficam em fundo liso.
+
 ---
 
+### AD-019 — O que o app já mostrava fica, mesmo fora do desenho
+
+**Decisão**: as capturas de `visual-ds` deixaram de fora o grupo "Depois", a vaga de Vocal (dado de teste), o rodapé "Músicas" do card em Escalas, a frase no fim da Visão geral e o ponto de pendência em Gestão. Todos continuam no app.
+**Pergunta**: manter esses cinco itens?
+**Resposta do usuário**: "Manter tudo (Recomendado)"
+**Data**: 2026-12-22
+
 ## Handoff
+
+**Visual do app a partir do Design System (2026-12-22)**: branch `feat/visual-ds`, nada pushado, sem migração. Ver `.specs/features/visual-ds/`.
 
 **Horário em lote (2026-11-03)**: branch `feat/horario-em-lote`, gate verde em `62fc631` (31 provas, 3 mutações mortas), sem migração. Lições renumeradas para L-029, L-030, L-031, L-032, L-033, L-034 no merge com master. Ver `.specs/features/horario-em-lote/`.
 

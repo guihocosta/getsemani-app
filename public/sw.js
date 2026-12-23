@@ -1,5 +1,5 @@
 // Service Worker — Web Push (App de Escalas Getsêmani)
-const CACHE = "getsemani-v3";
+const CACHE = "getsemani-v4";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/offline.html", "/icons/icon-192.png"])));

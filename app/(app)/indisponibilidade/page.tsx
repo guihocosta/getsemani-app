@@ -22,7 +22,7 @@ export default async function IndisponibilidadePage() {
 
   return (
     <div>
-      <h1 className="text-2xl sm:text-3xl text-text mb-2 break-words">Agenda</h1>
+      <h1 className="text-text mb-2 break-words">Agenda</h1>
       <p className="text-sm text-text-muted mb-6">
         Marque os dias/horários que não pode servir, de hoje em diante.
       </p>

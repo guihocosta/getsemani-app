@@ -46,6 +46,7 @@ test("cada item abre a rota", async ({ page }) => {
     ["Repertório", /\/repertorio$/],
     ["Aniversariantes", /\/aniversariantes$/],
     ["Gestão", /\/admin$/],
+    ["Visão geral", /\/admin\/visao-geral$/],
     ["Perfil", /\/perfil$/],
   ] as const;
   await page.goto("/perfil");

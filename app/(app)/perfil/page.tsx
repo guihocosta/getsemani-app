@@ -39,7 +39,7 @@ export default async function PerfilPage() {
   return (
     <div>
       <header className="mb-6">
-        <h1 className="text-3xl text-text">Perfil</h1>
+        <h1 className="text-text">Perfil</h1>
       </header>
 
       <h2 className="eyebrow mb-3">Seus dados</h2>
@@ -116,7 +116,7 @@ export default async function PerfilPage() {
       <h2 className="eyebrow mb-3">Aparência</h2>
       <Card className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-accent-soft ring-1 ring-primary/20 flex items-center justify-center text-primary">
+          <div className="h-10 w-10 rounded-xl bg-accent-soft flex items-center justify-center text-primary">
             <Moon size={18} strokeWidth={1.8} />
           </div>
           <p className="text-sm text-text">Tema claro/escuro</p>

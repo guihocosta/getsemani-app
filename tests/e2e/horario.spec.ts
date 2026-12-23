@@ -27,7 +27,7 @@ async function salvar(page: Page, hora: string) {
   // Servidor frio: o dev server compila sob demanda as rotas que o card
   // pre-carrega e a resposta da action espera na fila (a action leva ~80 ms).
   await expect(folha).toBeHidden({ timeout: 60_000 });
-  await expect(card).toContainText(`· ${hora}`);
+  await expect(card).toContainText(hora);
 }
 
 test("folha de mudar horario", async ({ page }) => {

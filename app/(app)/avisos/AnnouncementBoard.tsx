@@ -128,7 +128,7 @@ export function AnnouncementBoard({
             <Card>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="eyebrow text-primary">{a.ministry}</p>
+                  <p className="eyebrow">{a.ministry}</p>
                   <p className="text-lg text-text flex items-center gap-1.5 flex-wrap break-all">
                     {a.title}
                     {a.pinned && (

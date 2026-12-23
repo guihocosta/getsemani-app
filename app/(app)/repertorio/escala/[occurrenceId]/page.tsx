@@ -24,13 +24,13 @@ export default async function SetlistPage({ params }: { params: Promise<{ occurr
 
   return (
     <div>
-      <Link href="/escalas" className="inline-flex items-center gap-1 text-sm text-text-muted mb-4">
+      <Link href="/escalas" className="flex w-fit items-center gap-1 text-sm text-text-muted hover:text-text min-h-11 -mt-5 mb-2">
         <ChevronLeft size={16} strokeWidth={1.8} />
         Escalas
       </Link>
       <header className="mb-6">
-        <p className="eyebrow text-primary">{setlist.title}</p>
-        <h1 className="text-3xl text-text">Músicas</h1>
+        <p className="eyebrow">{setlist.title}</p>
+        <h1 className="text-text">Músicas</h1>
         <p className="text-sm text-text-muted">{fmtDateTime(setlist.date)}</p>
       </header>
       <SetlistEditor

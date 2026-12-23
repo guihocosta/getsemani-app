@@ -143,51 +143,53 @@ export function EscalaCalendar({
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl text-text">Escalas</h1>
-        {canManageAny && (
-          <Link
-            href="/escalas/nova"
-            className="flex items-center gap-1 text-sm font-semibold text-primary"
-          >
-            <Plus size={18} strokeWidth={2} />
-            Nova
+      <div className="-mt-2 mb-1 flex flex-wrap items-center justify-between gap-x-4">
+        <h1 className="text-text">Escalas</h1>
+        <div className="flex items-center gap-[18px] text-sm font-bold text-primary">
+          <Link href="/escalas/panorama" className="inline-flex min-h-11 items-center">
+            Panorama
           </Link>
-        )}
+          {canManageAny && (
+            <Link href="/escalas/nova" className="inline-flex min-h-11 items-center gap-1">
+              <Plus size={14} strokeWidth={2.5} aria-hidden />
+              Nova
+            </Link>
+          )}
+        </div>
       </div>
 
       <div className="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-start">
         <div data-testid="calendario" className="lg:sticky lg:top-8">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-1">
             <button
               onClick={() => goToMonth(year, month - 1)}
               aria-label="Mês anterior"
-              className="min-h-11 min-w-11 -ml-3 flex items-center justify-center text-text-muted hover:text-text"
+              className="min-h-11 min-w-11 -ml-3 flex items-center justify-center text-text hover:text-primary"
             >
-              <ChevronLeft size={20} aria-hidden />
+              <ChevronLeft size={18} aria-hidden />
             </button>
-            <p className="text-sm font-semibold text-text" aria-live="polite">
+            <p className="text-[15px] font-bold text-text" aria-live="polite">
               {MONTH_LABELS[month - 1]} {year}
             </p>
             <button
               onClick={() => goToMonth(year, month + 1)}
               aria-label="Próximo mês"
-              className="min-h-11 min-w-11 -mr-3 flex items-center justify-center text-text-muted hover:text-text"
+              className="min-h-11 min-w-11 -mr-3 flex items-center justify-center text-text hover:text-primary"
             >
-              <ChevronRight size={20} aria-hidden />
+              <ChevronRight size={18} aria-hidden />
             </button>
           </div>
 
           <div className={`transition-opacity ${isPending ? "opacity-50" : "opacity-100"}`}>
-            <div className="grid grid-cols-7 gap-1 mb-2">
+            <div className="grid grid-cols-7 mb-1">
               {WEEKDAY_LABELS.map((w, i) => (
-                <p key={i} className="text-center text-[11px] text-text-muted font-semibold">
+                <p key={i} className="text-center text-[10px] leading-6 text-text-muted font-bold">
                   {w}
                 </p>
               ))}
             </div>
 
-            <div className="grid grid-cols-7 gap-1 mb-6">
+            <div className="grid grid-cols-7 mb-[26px]">
               {cells.map((cellKey, i) => {
                 if (!cellKey) return <div key={i} />;
                 const dayNum = Number(cellKey.split("-")[2]);
@@ -200,19 +202,17 @@ export function EscalaCalendar({
                     onClick={() => setSelected(cellKey)}
                     aria-pressed={isSelected}
                     aria-label={`${dayNum} de ${MONTH_LABELS[month - 1].toLowerCase()}${isToday ? ", hoje" : ""}${has ? ", com escala" : ""}`}
-                    className={`aspect-square rounded-xl flex flex-col items-center justify-center gap-0.5 text-sm transition-colors ${
+                    className={`relative h-11 rounded-full flex items-center justify-center text-sm transition-colors ${
                       isSelected
-                        ? "bg-brand text-white font-semibold"
+                        ? "bg-brand text-white font-bold"
                         : isToday
-                          ? "text-primary font-semibold"
-                          : "text-text hover:bg-surface-2"
+                          ? "text-primary font-bold"
+                          : "text-text font-medium hover:bg-surface-2"
                     }`}
                   >
                     {dayNum}
                     {has && (
-                      <span
-                        className={`h-1 w-1 rounded-full ${isSelected ? "bg-white" : "bg-primary"}`}
-                      />
+                      <span className="absolute bottom-[5px] left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current" />
                     )}
                   </button>
                 );
@@ -246,6 +246,8 @@ export function EscalaCalendar({
                   published={o.published}
                   repertoireEnabled={o.repertoireEnabled}
                   title={o.title}
+                  ministry={o.ministry}
+                  name={o.name}
                   ministryColor={o.ministryColor}
                   when={o.when}
                   time={o.time}

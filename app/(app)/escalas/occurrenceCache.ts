@@ -24,7 +24,9 @@ export type Item = {
   dayKey: string; // yyyy-MM-dd
   startsAt: string; // ISO UTC
   time: string; // HH:mm
-  title: string;
+  title: string; // ministerio e escala juntos, para o texto do WhatsApp
+  ministry: string;
+  name: string;
   when: string;
   slots: Slot[];
 };

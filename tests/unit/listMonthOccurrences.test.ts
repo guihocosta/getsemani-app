@@ -28,7 +28,15 @@ describe("listMonthOccurrences", () => {
 
     const items = await listMonthOccurrences(["m1"], 2026, 10, []);
 
-    expect(items.map((i) => i.ministryColor)).toEqual(["#e0605a", "#2a78cd"]);
+    expect(items.map((i) => i.ministryColor)).toEqual(["#e0605a", "#4260e6"]);
+  });
+
+  it("ministerio e nome separados, com o titulo junto para o WhatsApp", async () => {
+    vi.mocked(prisma.occurrence.findMany).mockResolvedValue([row("o1", true)] as never);
+
+    const [item] = await listMonthOccurrences(["m1"], 2026, 10, []);
+
+    expect([item.ministry, item.name, item.title]).toEqual(["Louvor", "Culto", "Louvor · Culto"]);
   });
 
   it("rascunho so para gerenciaveis e item carrega published", async () => {

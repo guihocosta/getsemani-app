@@ -34,7 +34,7 @@ const THEME_INIT_SCRIPT = `
   document.documentElement.classList.toggle("dark", dark);
   var meta = document.createElement("meta");
   meta.name = "theme-color";
-  meta.content = dark ? "#141518" : "#f4f6f9";
+  meta.content = dark ? "#0d0d0d" : "#fafafa";
   document.head.appendChild(meta);
 })();
 `;

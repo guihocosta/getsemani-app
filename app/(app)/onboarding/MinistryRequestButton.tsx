@@ -48,7 +48,7 @@ export function MinistryRequestButton({
       >
         Pedir para participar
       </Button>
-      {msg && <div className="mt-1 text-xs text-primary">{msg}</div>}
+      {msg && <div className="mt-1 text-xs text-text">{msg}</div>}
     </div>
   );
 }

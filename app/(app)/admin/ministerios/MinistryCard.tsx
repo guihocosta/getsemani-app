@@ -43,7 +43,7 @@ export function MinistryCard({
         <div className="flex items-center gap-2">
           <span
             className="h-3 w-3 rounded-full shrink-0 ring-1 ring-border"
-            style={{ backgroundColor: m.color ?? "#2a78cd" }}
+            style={{ backgroundColor: m.color ?? "#4260e6" }}
           />
           <p className="text-lg text-text">{m.name}</p>
         </div>
@@ -54,7 +54,7 @@ export function MinistryCard({
           {canManage && (
             <button
               onClick={() => setEditing((v) => !v)}
-              className="text-text-muted hover:text-text"
+              className="flex w-11 items-center justify-center text-text-muted hover:text-text"
               aria-label="Editar ministério"
             >
               <Pencil size={16} strokeWidth={1.8} />
